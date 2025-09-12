@@ -70,6 +70,9 @@ Requirements {#requirements}
 - **Legal compliance**: Exchanges must adhere to jurisdictional regulations such as the [[!GDPR]] in Europe or the California Consumer Privacy Act ([[!CCPA]]).
 - **Accountability**: Transparency in both data verification and usage is essential. All parties must be able to audit the lifecycle of the data and demonstrate compliance when required.
 
+These requirements are consolidated in an [Ontology Requirement Specification Document](#orsd),
+as required by the [Linked Open Terms (LOT)](https://lot.linkeddata.es) methodology for the the development of ontologies and vocabularies.
+
 Model {#model}
 ==============
 
@@ -556,10 +559,86 @@ Commonly used namespace prefixes used in this specification:
 @prefix dcterms: <http://purl.org/dc/terms/>.
 @prefix dpv:     <http://www.w3.org/ns/dpv#>.
 @prefix ex:      <http://example.org/>.
-geo:>.@prefix odrl:    <http://www.w3.org/ns/odrl/2/>.
+@prefix odrl:    <http://www.w3.org/ns/odrl/2/>.
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
 @prefix sosa:    <http://www.w3.org/ns/sosa/>.
 @prefix ssn:     <http://www.w3.org/ns/ssn/>.
 @prefix te:      <https://w3id.org/trustenvelope#>.
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#>.
 ```
+
+Ontology Requirement Specification Document {#orsd}
+===================================================
+
+<table class="center">
+  <tr><th colspan=2 style="background-color: #444; color: white; font-size: smaller; text-align: center; border: 3px solid #444;">
+    Trust Envelope specification
+  </th></tr>
+  <tr><th colspan=2 style="background-color: #aaa; color: white; font-size: smaller; text-align: center; border: 3px solid #444;">
+    Purpose
+  </th></tr>
+  <tr>
+    <td colspan=2 style="text-align: justify; text-justify: inter-word; padding-left: 10px; padding-right: 10px; font-size: smaller; border: 3px solid #444;">
+    The purpose of this specification is to support the modelling of Trust Envelopes 
+    as unique data documents that associate a data unit with context specific information about its history and destiny.
+    </td>
+  </tr>
+  <tr><th colspan=2 style="background-color: #aaa; color: white; font-size: smaller; text-align: center; border: 3px solid #444;">
+    Scope
+  </th></tr>
+  <tr>
+    <td colspan=2 style="text-align: justify; text-justify: inter-word; padding-left: 10px; padding-right: 10px; font-size: smaller; border: 3px solid #444;">
+    The scope of this specification is limited to the reusage of existing terms from established standards and 
+    to the definition of new ones, that will serve one of these purposes:
+    (i) define entity roles related to the origin and usage conditions of a data unit,
+    (ii) define clear usage control policies,
+    (iii) declare provenance information about the data unit, and 
+    (iv) assist with regulatory compliance.
+    </td>
+  </tr>
+  <tr><th colspan=2 style="background-color: #aaa; color: white; font-size: smaller; text-align: center; border: 3px solid #444;">
+    Implementation Language
+  </th></tr>
+  <tr><td colspan=2 style="text-align: justify; text-justify: inter-word; padding-left: 10px; padding-right: 10px; font-size: smaller; border: 3px solid #444;">
+    RDF, RDFS
+  </td></tr>
+  <tr><th colspan=2 style="background-color: #aaa; color: white; font-size: smaller; text-align: center; border: 3px solid #444;">
+    Intended End-Users
+  </th></tr>
+  <tr><td colspan=2 style="text-align: justify; text-justify: inter-word; padding-left: 10px; padding-right: 10px; font-size: smaller; border: 3px solid #444;">
+    Developers and users of data sharing ecosystems
+  </td></tr>
+  <tr><th colspan=2 style="background-color: #aaa; color: white; font-size: smaller; text-align: center; border: 3px solid #444;">
+    Ontology Requirements
+  </th></tr>
+  <tr><th colspan=2 style="background-color: #aaa; color: white; font-size: smaller; text-align: center; border: 3px solid #444;">
+    Non-Functional Requirements
+  </th></tr>
+  <tr><td colspan=2 style="text-align: justify; text-justify: inter-word; padding-left: 10px; padding-right: 10px; font-size: smaller; border: 3px solid #444;">
+    NFR 1. The ontology shall be published online with standard documentation.
+  </td></tr>
+  <tr><th colspan=2 style="background-color: #aaa; color: white; font-size: smaller; text-align: center; border: 3px solid #444;">
+    Functional Requirements: Groups of Competency Questions
+  </th></tr>
+  <tr>
+    <th style="background-color: #aaa; color: white; font-size: smaller; text-align: center; border: 3px solid #444;">
+      CQG1. Related to authorization
+    </th>
+    <th style="background-color: #aaa; color: white; font-size: smaller; text-align: center; border: 3px solid #444;">
+      CQG2. Related to regulatory compliance
+    </th>
+  </tr>
+  <tr>
+    <td style="text-align: justify; text-justify: inter-word; padding-left: 10px; padding-right: 10px; font-size: smaller; border: 3px solid #444;">
+      CQ1. Who are the entities to which the data is related?<br>
+      CQ2. Who are the entities involved in the data exchange?<br>
+      CQ3. Who are the entities that have rights over the data?<br>
+      CQ4. Which are the conditions for using the data?<br>
+      CQ5. In which context was the data generated?
+    </td>
+    <td style="text-align: justify; text-justify: inter-word; padding-left: 10px; padding-right: 10px; font-size: smaller; border: 3px solid #444;">
+      CQ6. Which obligations and requirements need to be fulfilled to be legally compliant?<br>
+      CQ7. What is the legal identification of the involved entities?
+    </td>
+  </tr>
+</table>

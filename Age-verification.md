@@ -10,3 +10,5 @@ As such, she sends a Trust Envelope to ABC.
 It is a technological solution that carries this evidence in a uniquely crafted envelope, tailored specifically for the transaction between Alice and ABC.
 The data unit contains a proof (represented by a VP), issued by the government, that Alice is over 18 years old.
 The envelope also encloses an ODRL policy permitting ABC to use the data unit solely for age verification purposes.
+
+See https://w3id.org/trustenvelope/#age-restricted-goods for materialization

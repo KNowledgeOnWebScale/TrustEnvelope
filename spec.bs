@@ -176,7 +176,7 @@ Range: [xsd:anyURI](http://www.w3.org/2001/XMLSchema#anyURI)
 Materialization {#materialization}
 ==================================
 
-## Purchase of age-restricted goods ## {#age-verification}
+## Purchase of age-restricted goods ## {#age-restricted-goods}
 Alice wants to have alcoholic beverages delivered to her house in Belgium, 
 where the legal age to buy alcoholic beverages is 18. 
 She goes online to Alcoholic Beverages Corporations (ABC) and attempts to buy beer. 

@@ -71,6 +71,7 @@ Requirements {#requirements}
 - **Accountability**: Transparency in both data verification and usage is essential. All parties must be able to audit the lifecycle of the data and demonstrate compliance when required.
 
 These requirements are consolidated in an [Ontology Requirement Specification Document](#orsd),
+including the derived competency questions,
 as required by the [Linked Open Terms (LOT)](https://lot.linkeddata.es) methodology for the the development of ontologies and vocabularies.
 
 Model {#model}
@@ -622,7 +623,7 @@ Ontology Requirement Specification Document {#orsd}
   </th></tr>
   <tr>
     <th style="background-color: #aaa; color: white; font-size: smaller; text-align: center; border: 3px solid #444;">
-      CQG1. Related to authorization
+      CQG1. Related to trust envelopes components
     </th>
     <th style="background-color: #aaa; color: white; font-size: smaller; text-align: center; border: 3px solid #444;">
       CQG2. Related to regulatory compliance

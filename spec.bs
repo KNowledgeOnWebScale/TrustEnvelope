@@ -31,9 +31,23 @@ Repository: https://github.com/KNowledgeOnWebScale/TrustEnvelope
   "ccpa": {
     "href": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201720180AB375",
     "title": "California Consumer Privacy Act"
+  },
+  "lot": {
+    "href": "https://doi.org/10.1016/j.engappai.2022.104755",
+    "title": "LOT: An industrial oriented ontology engineering framework",
+    "authors": [
+      "Poveda-Villalón, M.",
+      "Fernández-Izquierdo, A.",
+      "Fernández-López, M.",
+      "García-Castro, R."
+    ],
+    "publisher": "Engineering Applications of Artificial Intelligence 111",
+    "date": "2022"
   }
 }
 </pre>
+
+Note: **Key publications that contributed to this work:** Slabbinck *et al.*, 2025, [*'Incentivizing Sustainable Data Exchanges through Unique Contextualization of History and Destiny'*](https://w3id.org/trustenvelope/papers/WOP2025).
 
 Introd­uction {#introduction}
 ============================
@@ -61,6 +75,21 @@ The following terms are used to describe concepts in this specification.
   <dd>TODO</dd>
 </dl>
 
+## Namespaces ## {#namespaces}
+
+Commonly used namespace prefixes used in this specification:
+```turtle
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dpv:     <http://www.w3.org/ns/dpv#> .
+@prefix ex:      <http://example.org/> .
+@prefix odrl:    <http://www.w3.org/ns/odrl/2/> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sosa:    <http://www.w3.org/ns/sosa/> .
+@prefix ssn:     <http://www.w3.org/ns/ssn/> .
+@prefix te:      <https://w3id.org/trustenvelope#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+```
+
 Requirements {#requirements}
 ============================
 
@@ -72,19 +101,19 @@ Requirements {#requirements}
 
 These requirements are consolidated in an [Ontology Requirement Specification Document](#orsd),
 including the derived competency questions,
-as required by the [Linked Open Terms (LOT)](https://lot.linkeddata.es) methodology for the the development of ontologies and vocabularies.
+as required by the [Linked Open Terms (LOT)](https://lot.linkeddata.es) methodology [[!LOT]] for the the development of ontologies and vocabularies.
 
 Model {#model}
 ==============
 
 
 <figure id="trust-envelope-model">
-<img src="./img/trust-envelopes-model.png">
+<img src="./img/trust-envelopes-model.svg">
 <figcaption>Trust Envelope core components and involved entities.</figcaption>
 </figure>
 
 <figure id="trust-envelope-spec">
-<img src="./img/trust-envelopes-spec.png">
+<img src="./img/trust-envelopes-spec.svg">
 <figcaption>Ontology Design Pattern for Trust Envelopes. Trust Envelope vocabulary terms, in yellow, include the `te` prefix.</figcaption>
 </figure>
 
@@ -99,7 +128,7 @@ Vocabulary {#vocabulary}
 IRI: [te:TrustEnvelope](https://w3id.org/trustenvelope#TrustEnvelope)
 Label: Trust Envelope
 Type: [rdfs:Class](http://www.w3.org/2000/01/rdf-schema#Class), [skos:Concept](http://www.w3.org/2004/02/skos/core#Concept)
-Definition: A Trust Envelope is a unique data document, timestamped and digitally signed by a sender, representing a singular and voluntary act of associating a data unit with context about this data unit's purported history and intended destiny.
+Definition: A Trust Envelope is a unique data document, timestamped and digitally signed by a sender, that represents a singular act of associating a data unit with context specific to an actual or proposed processing of the data unit by the recipient.
 </pre>
 
 ### Data Provenance ### {#DataProvenance}
@@ -542,8 +571,8 @@ Nonetheless,
 the terms chosen to model data provenance,
 in particular related to the source entity of the data,
 where kept in line with European legislation
-such as the General Data Protection Regulation (GDPR) [[!gdpr]]
-and the Data Governance Act (DGA) [[!dga]]
+such as the General Data Protection Regulation (GDPR) [[!GDPR]]
+and the Data Governance Act (DGA) [[!DGA]]
 as these regulations are being followed 
 and similarly adapted in other jurisdictions' regulations.
 
@@ -551,22 +580,6 @@ Moreover,
 by incorporating provenance and usage policies as fundamental components of trustful data exchanges,
 Trust Envelopes can be used as auditing tools by external legal authorities to assess good and poor practices of recipients,
 and possibly held as proof in judgments for the later case.
-
-Namespaces {#namespaces}
-========================
-
-Commonly used namespace prefixes used in this specification:
-```turtle
-@prefix dcterms: <http://purl.org/dc/terms/>.
-@prefix dpv:     <http://www.w3.org/ns/dpv#>.
-@prefix ex:      <http://example.org/>.
-@prefix odrl:    <http://www.w3.org/ns/odrl/2/>.
-@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
-@prefix sosa:    <http://www.w3.org/ns/sosa/>.
-@prefix ssn:     <http://www.w3.org/ns/ssn/>.
-@prefix te:      <https://w3id.org/trustenvelope#>.
-@prefix xsd:     <http://www.w3.org/2001/XMLSchema#>.
-```
 
 Ontology Requirement Specification Document {#orsd}
 ===================================================

@@ -39,8 +39,8 @@
 te:TrustEnvelope a rdfs:Class, skos:Concept ;
     rdfs:isDefinedBy te: ;
     rdfs:label "Trust Envelope"@en ;
-    skos:definition "A Trust Envelope is a unique data document, timestamped and digitally signed by a sender, representing a singular and voluntary act of associating a data unit with context about this data unit's purported history and intended destiny."@en ;
-    rdfs:comment "The history may include provenance and/or digital signatures of its own; the destiny may include usage policies that describe how the sender wants the recipient to treat the data unit. The Trust Envelope thereby forms a two-sided evidence mechanism that enables the sender to substantiate the relevance and correctness of the data unit towards the recipient, and the recipient to prove towards third parties whether their eventual treatment of the data unit aligns with the sender's constraints."@en .
+    skos:definition "A Trust Envelope is a unique data document, timestamped and digitally signed by a sender, that represents a singular act of associating a data unit with context specific to an actual or proposed processing of the data unit by the recipient."@en ;
+    rdfs:comment "The context's history metadata consists of a relevant subset of provenance claims pertaining to the data unit; the context's destiny metadata consists of instantiated usage policies capturing the sender's agreement or disagreement with relevant processing involving the data unit. A Trust Envelope thereby forms a two-sided evidence mechanism by which the sender can substantiate towards the recipient a degree of the data unit's relevance and correctness, and the recipient can demonstrate towards third parties the fulfillment of preconditions to a certain processing of the data unit."@en .
 
 te:DataProvenance a rdfs:Class, skos:Concept ;
     rdfs:isDefinedBy te: ;

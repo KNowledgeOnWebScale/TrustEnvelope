@@ -1490,7 +1490,7 @@ Possible extra rowspan handling
 </style>
   <meta content="Bikeshed version b25686b9f, updated Fri Mar 14 14:15:20 2025 -0700" name="generator">
   <link href="https://w3id.org/trustenvelope" rel="canonical">
-  <meta content="9293a564c4332cdaf7fef4d1db4edecb73e6a15a" name="revision">
+  <meta content="7cda20d5227705cad46716e922a8106f6c295c35" name="revision">
   <meta content="dark light" name="color-scheme">
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -2139,7 +2139,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
   <div class="head">
    <p data-fill-with="logo"><a class="logo" href="https://knows.idlab.ugent.be/"> <img alt="KNoWS" height="48" src="logo.png"> </a></p>
    <h1 class="p-name no-ref" id="title">Trust Envelope specification</h1>
-   <h2 class="no-num no-toc no-ref heading settled" id="profile-and-date"><span class="content">Living Document, <time class="dt-updated" datetime="2025-09-12">12 September 2025</time></span></h2>
+   <h2 class="no-num no-toc no-ref heading settled" id="profile-and-date"><span class="content">Living Document, <time class="dt-updated" datetime="2025-10-14">14 October 2025</time></span></h2>
    <div data-fill-with="spec-metadata">
     <dl>
      <dt>This version:
@@ -2172,6 +2172,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
      <a href="#introduction"><span class="secno">1</span> <span class="content">Introd­uction</span></a>
      <ol class="toc">
       <li><a href="#terminology"><span class="secno">1.1</span> <span class="content">Terminology</span></a>
+      <li><a href="#namespaces"><span class="secno">1.2</span> <span class="content">Namespaces</span></a>
      </ol>
     <li><a href="#requirements"><span class="secno">2</span> <span class="content">Requirements</span></a>
     <li><a href="#model"><span class="secno">3</span> <span class="content">Model</span></a>
@@ -2202,8 +2203,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
       <li><a href="#cargo-monitoring"><span class="secno">5.2</span> <span class="content">Cargo Monitoring</span></a>
      </ol>
     <li><a href="#legal"><span class="secno">6</span> <span class="content">Legal Considerations</span></a>
-    <li><a href="#namespaces"><span class="secno">7</span> <span class="content">Namespaces</span></a>
-    <li><a href="#orsd"><span class="secno">8</span> <span class="content">Ontology Requirement Specification Document</span></a>
+    <li><a href="#orsd"><span class="secno">7</span> <span class="content">Ontology Requirement Specification Document</span></a>
     <li><a href="#conformance"><span class="secno"></span> <span class="content"> Conformance</span></a>
     <li>
      <a href="#index"><span class="secno"></span> <span class="content">Index</span></a>
@@ -2218,6 +2218,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
    </ol>
   </nav>
   <main>
+   <p class="note" role="note"><span class="marker">Note:</span> <strong>Key publications that contributed to this work:</strong> Slabbinck <em>et al.</em>, 2025, <a href="https://w3id.org/trustenvelope/papers/WOP2025"><em>'Incentivizing Sustainable Data Exchanges through Unique Contextualization of History and Destiny'</em></a>.</p>
    <h2 class="heading settled" data-level="1" id="introduction"><span class="secno">1. </span><span class="content">Introd­uction</span><a class="self-link" href="#introduction"></a></h2>
    <p>The physical world has finite number of carriers.
 Let’s not replicate that! the digital world doesn’t have that constraint.
@@ -2236,6 +2237,18 @@ Let’s not replicate that! the digital world doesn’t have that constraint.
     <dt><dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="verifiable-presentation">Verifiable Presentation</dfn>
     <dd>TODO
    </dl>
+   <h3 class="heading settled" data-level="1.2" id="namespaces"><span class="secno">1.2. </span><span class="content">Namespaces</span><a class="self-link" href="#namespaces"></a></h3>
+   <p>Commonly used namespace prefixes used in this specification:</p>
+<pre class="language-turtle highlight"><c- k>@prefix</c-> <c- nn>dcterms:</c-> <c- g>&lt;http://purl.org/dc/terms/></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>dpv:</c->     <c- g>&lt;http://www.w3.org/ns/dpv#></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>ex:</c->      <c- g>&lt;http://example.org/></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>odrl:</c->    <c- g>&lt;http://www.w3.org/ns/odrl/2/></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>rdf:</c->     <c- g>&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>sosa:</c->    <c- g>&lt;http://www.w3.org/ns/sosa/></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>ssn:</c->     <c- g>&lt;http://www.w3.org/ns/ssn/></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>te:</c->      <c- g>&lt;https://w3id.org/trustenvelope#></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>xsd:</c->     <c- g>&lt;http://www.w3.org/2001/XMLSchema#></c-> <c- p>.</c->
+</pre>
    <h2 class="heading settled" data-level="2" id="requirements"><span class="secno">2. </span><span class="content">Requirements</span><a class="self-link" href="#requirements"></a></h2>
    <ul>
     <li data-md>
@@ -2251,14 +2264,14 @@ Let’s not replicate that! the digital world doesn’t have that constraint.
    </ul>
    <p>These requirements are consolidated in an <a href="#orsd">Ontology Requirement Specification Document</a>,
 including the derived competency questions,
-as required by the <a href="https://lot.linkeddata.es">Linked Open Terms (LOT)</a> methodology for the the development of ontologies and vocabularies.</p>
+as required by the <a href="https://lot.linkeddata.es">Linked Open Terms (LOT)</a> methodology <a data-link-type="biblio" href="#biblio-lot" title="LOT: An industrial oriented ontology engineering framework">[LOT]</a> for the the development of ontologies and vocabularies.</p>
    <h2 class="heading settled" data-level="3" id="model"><span class="secno">3. </span><span class="content">Model</span><a class="self-link" href="#model"></a></h2>
    <figure id="trust-envelope-model">
-     <img height="241" src="./img/trust-envelopes-model.png" width="761"> 
+     <img src="./img/trust-envelopes-model.svg"> 
     <figcaption>Trust Envelope core components and involved entities.</figcaption>
    </figure>
    <figure id="trust-envelope-spec">
-     <img height="121" src="./img/trust-envelopes-spec.png" width="781"> 
+     <img src="./img/trust-envelopes-spec.svg"> 
     <figcaption>Ontology Design Pattern for Trust Envelopes. Trust Envelope vocabulary terms, in yellow, include the <code>te</code> prefix.</figcaption>
    </figure>
    <h2 class="heading settled" data-level="4" id="vocabulary"><span class="secno">4. </span><span class="content">Vocabulary</span><a class="self-link" href="#vocabulary"></a></h2>
@@ -2277,7 +2290,7 @@ as required by the <a href="https://lot.linkeddata.es">Linked Open Terms (LOT)</
       <td><a href="http://www.w3.org/2000/01/rdf-schema#Class">rdfs:Class</a>, <a href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>
      <tr>
       <th>Definition
-      <td>A Trust Envelope is a unique data document, timestamped and digitally signed by a sender, representing a singular and voluntary act of associating a data unit with context about this data unit’s purported history and intended destiny.
+      <td>A Trust Envelope is a unique data document, timestamped and digitally signed by a sender, that represents a singular act of associating a data unit with context specific to an actual or proposed processing of the data unit by the recipient.
    </table>
    <h4 class="heading settled" data-level="4.1.2" id="DataProvenance"><span class="secno">4.1.2. </span><span class="content">Data Provenance</span><a class="self-link" href="#DataProvenance"></a></h4>
    <table class="def">
@@ -2724,25 +2737,13 @@ how they interplay, and how they are to be correctly interpreted and enforced.</
 the terms chosen to model data provenance,
 in particular related to the source entity of the data,
 where kept in line with European legislation
-such as the General Data Protection Regulation (GDPR) <a data-link-type="biblio" href="#biblio-gdpr" title="Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation)">[gdpr]</a> and the Data Governance Act (DGA) <a data-link-type="biblio" href="#biblio-dga" title="Regulation (EU) 2022/868 of the European Parliament and of the Council of 30 May 2022 on European data governance and amending Regulation (EU) 2018/1724 (Data Governance Act)">[dga]</a> as these regulations are being followed 
+such as the General Data Protection Regulation (GDPR) <a data-link-type="biblio" href="#biblio-gdpr" title="Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation)">[GDPR]</a> and the Data Governance Act (DGA) <a data-link-type="biblio" href="#biblio-dga" title="Regulation (EU) 2022/868 of the European Parliament and of the Council of 30 May 2022 on European data governance and amending Regulation (EU) 2018/1724 (Data Governance Act)">[DGA]</a> as these regulations are being followed 
 and similarly adapted in other jurisdictions' regulations.</p>
    <p>Moreover,
 by incorporating provenance and usage policies as fundamental components of trustful data exchanges,
 Trust Envelopes can be used as auditing tools by external legal authorities to assess good and poor practices of recipients,
 and possibly held as proof in judgments for the later case.</p>
-   <h2 class="heading settled" data-level="7" id="namespaces"><span class="secno">7. </span><span class="content">Namespaces</span><a class="self-link" href="#namespaces"></a></h2>
-   <p>Commonly used namespace prefixes used in this specification:</p>
-<pre class="language-turtle highlight"><c- k>@prefix</c-> <c- nn>dcterms:</c-> <c- g>&lt;http://purl.org/dc/terms/></c-><c- p>.</c->
-<c- k>@prefix</c-> <c- nn>dpv:</c->     <c- g>&lt;http://www.w3.org/ns/dpv#></c-><c- p>.</c->
-<c- k>@prefix</c-> <c- nn>ex:</c->      <c- g>&lt;http://example.org/></c-><c- p>.</c->
-<c- k>@prefix</c-> <c- nn>odrl:</c->    <c- g>&lt;http://www.w3.org/ns/odrl/2/></c-><c- p>.</c->
-<c- k>@prefix</c-> <c- nn>rdf:</c->     <c- g>&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#></c-><c- p>.</c->
-<c- k>@prefix</c-> <c- nn>sosa:</c->    <c- g>&lt;http://www.w3.org/ns/sosa/></c-><c- p>.</c->
-<c- k>@prefix</c-> <c- nn>ssn:</c->     <c- g>&lt;http://www.w3.org/ns/ssn/></c-><c- p>.</c->
-<c- k>@prefix</c-> <c- nn>te:</c->      <c- g>&lt;https://w3id.org/trustenvelope#></c-><c- p>.</c->
-<c- k>@prefix</c-> <c- nn>xsd:</c->     <c- g>&lt;http://www.w3.org/2001/XMLSchema#></c-><c- p>.</c->
-</pre>
-   <h2 class="heading settled" data-level="8" id="orsd"><span class="secno">8. </span><span class="content">Ontology Requirement Specification Document</span><a class="self-link" href="#orsd"></a></h2>
+   <h2 class="heading settled" data-level="7" id="orsd"><span class="secno">7. </span><span class="content">Ontology Requirement Specification Document</span><a class="self-link" href="#orsd"></a></h2>
    <table class="center">
     <tbody>
      <tr>
@@ -2948,6 +2949,8 @@ and possibly held as proof in judgments for the later case.</p>
    <dd><a href="http://data.europa.eu/eli/reg/2022/868/oj/eng"><cite>Regulation (EU) 2022/868 of the European Parliament and of the Council of 30 May 2022 on European data governance and amending Regulation (EU) 2018/1724 (Data Governance Act)</cite></a>. URL: <a href="http://data.europa.eu/eli/reg/2022/868/oj/eng">http://data.europa.eu/eli/reg/2022/868/oj/eng</a>
    <dt id="biblio-gdpr">[GDPR]
    <dd><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj"><cite>Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation)</cite></a>. URL: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">https://eur-lex.europa.eu/eli/reg/2016/679/oj</a>
+   <dt id="biblio-lot">[LOT]
+   <dd>Poveda-Villalón, M.; et al. <a href="https://doi.org/10.1016/j.engappai.2022.104755"><cite>LOT: An industrial oriented ontology engineering framework</cite></a>. 2022. URL: <a href="https://doi.org/10.1016/j.engappai.2022.104755">https://doi.org/10.1016/j.engappai.2022.104755</a>
    <dt id="biblio-rfc2119">[RFC2119]
    <dd>S. Bradner. <a href="https://datatracker.ietf.org/doc/html/rfc2119"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. March 1997. Best Current Practice. URL: <a href="https://datatracker.ietf.org/doc/html/rfc2119">https://datatracker.ietf.org/doc/html/rfc2119</a>
   </dl>

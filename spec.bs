@@ -264,6 +264,11 @@ and which stage of processing a release serves.
 This section proposes those terms.
 Its requirements come from a study of health data exchanges across the three instruments [[TE-LEGAL-2026]].
 
+<figure id="te-legal-model">
+<img src="./img/te-legal-model.svg" width="882" height="422">
+<figcaption>The Trust Envelope model with the proposed te-legal additions in blue</figcaption>
+</figure>
+
 ## Namespace ## {#te-legal-namespace}
 
 The extension uses the prefix `te-legal:` for the namespace `https://w3id.org/trustenvelope/legal/eu#`.

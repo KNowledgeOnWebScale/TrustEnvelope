@@ -269,6 +269,9 @@ Its requirements come from a study of health data exchanges across the three ins
 <figcaption>The Trust Envelope model with the proposed te-legal additions in blue</figcaption>
 </figure>
 
+Legal Basis and Purpose are blue because this extension requires them on every permission.
+Both reuse existing DPV and ODRL terms ([[#te-legal-existing-terms]], [[#te-legal-constraint]]).
+
 ## Namespace ## {#te-legal-namespace}
 
 The extension uses the prefix `te-legal:` for the namespace `https://w3id.org/trustenvelope/legal/eu#`.

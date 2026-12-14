@@ -29,7 +29,7 @@
 # --------------------- Properties -------------------- #
 
 te-legal:rightsExercise a rdf:Property ;
-    rdfs:isDefinedBy te-legal: ;
+    rdfs:isDefinedBy <https://w3id.org/trustenvelope/legal/eu> ;
     rdfs:label "Rights exercise"@en ;
     skos:definition "Links data provenance to the record of the data subject right whose exercise produced the disclosed copy of the data, such as the right of access of GDPR Art. 15 or EHDS Art. 3."@en ;
     rdfs:domain te:DataProvenance ;
@@ -37,7 +37,7 @@ te-legal:rightsExercise a rdf:Property ;
     skos:scopeNote "Meets R2. The record names the right with dpv:hasRight. It can be limited to part of the data with dpv:hasData."@en .
 
 te-legal:request a rdf:Property ;
-    rdfs:isDefinedBy te-legal: ;
+    rdfs:isDefinedBy <https://w3id.org/trustenvelope/legal/eu> ;
     rdfs:label "Request"@en ;
     skos:definition "Links policy provenance to the request that preceded the policy the envelope carries."@en ;
     rdfs:domain te:PolicyProvenance ;
@@ -45,7 +45,7 @@ te-legal:request a rdf:Property ;
     skos:scopeNote "Meets R4. The request keeps the purpose as asked, so a reader can compare it with the purpose as granted."@en .
 
 te-legal:stage a rdf:Property ;
-    rdfs:isDefinedBy te-legal: ;
+    rdfs:isDefinedBy <https://w3id.org/trustenvelope/legal/eu> ;
     rdfs:label "Stage"@en ;
     skos:definition "The stage of processing that a permission allows."@en ;
     rdfs:domain odrl:Permission ;
@@ -55,14 +55,14 @@ te-legal:stage a rdf:Property ;
 # ------------------ Processing stages ---------------- #
 
 te-legal:ProcessingStages a skos:ConceptScheme ;
-    rdfs:isDefinedBy te-legal: ;
+    rdfs:isDefinedBy <https://w3id.org/trustenvelope/legal/eu> ;
     rdfs:label "Processing stages"@en ;
     skos:definition "The stages of processing that EHDS Art. 53.1(e)(ii) names together for algorithms: training, testing and evaluation."@en ;
     skos:hasTopConcept te-legal:Training , te-legal:Testing , te-legal:Evaluation ;
     skos:editorialNote "Proposed name and definition, for the editors to review."@en .
 
 te-legal:Training a skos:Concept ;
-    rdfs:isDefinedBy te-legal: ;
+    rdfs:isDefinedBy <https://w3id.org/trustenvelope/legal/eu> ;
     rdfs:label "Training"@en ;
     skos:prefLabel "Training"@en ;
     skos:definition "The stage in which data is used to fit an algorithm or model."@en ;
@@ -71,7 +71,7 @@ te-legal:Training a skos:Concept ;
     skos:editorialNote "Proposed name and definition, for the editors to review."@en .
 
 te-legal:Testing a skos:Concept ;
-    rdfs:isDefinedBy te-legal: ;
+    rdfs:isDefinedBy <https://w3id.org/trustenvelope/legal/eu> ;
     rdfs:label "Testing"@en ;
     skos:prefLabel "Testing"@en ;
     skos:definition "The stage in which data is used to check an algorithm or model during its development."@en ;
@@ -80,7 +80,7 @@ te-legal:Testing a skos:Concept ;
     skos:editorialNote "Proposed name and definition, for the editors to review."@en .
 
 te-legal:Evaluation a skos:Concept ;
-    rdfs:isDefinedBy te-legal: ;
+    rdfs:isDefinedBy <https://w3id.org/trustenvelope/legal/eu> ;
     rdfs:label "Evaluation"@en ;
     skos:prefLabel "Evaluation"@en ;
     skos:definition "The stage in which data is used to assess a developed algorithm or model."@en ;
@@ -91,7 +91,7 @@ te-legal:Evaluation a skos:Concept ;
 # ---------------------- Actions ---------------------- #
 
 te-legal:honourRetraction a odrl:Action ;
-    rdfs:isDefinedBy te-legal: ;
+    rdfs:isDefinedBy <https://w3id.org/trustenvelope/legal/eu> ;
     rdfs:label "Honour retraction"@en ;
     skos:definition "Once the data subject withdraws a grant, the recipient stops the processing that the grant allowed. Withdrawal of consent under GDPR Art. 7.3 is one case."@en ;
     skos:scopeNote "Meets R6. Used as the action of an odrl:Duty."@en .

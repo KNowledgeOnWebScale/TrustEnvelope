@@ -820,6 +820,186 @@ ex:signedPolicyProvenance3 a sign:Signature ;
 
 Note: The signatures [above](#signatures-2) its structure is influenced by [RDF context associations](https://knowledgeonwebscale.github.io/rdf-context-associations/). Though currently, proper selection trough asserting a set of triples is not performed properly.
 
+## Health data exchange across the GDPR, Data Act and EHDS ## {#health-data}
+
+<em>This example is non-normative. It uses the proposed terms of [[#te-legal]].</em>
+
+Alice wears a glucose sensor and keeps her health data in a personal data vault that she runs.
+Her data passes through three hand-offs, each under a different instrument.
+Each envelope answers the requirements of [[#te-legal-requirements]] that apply to its hand-off.
+Signatures are left out. They follow the pattern of [[#age-restricted-goods]].
+
+**Ingestion (H1).**
+The sensor's manufacturer, as Data Act data holder, makes Alice's readings available to her on request under Data Act Art. 4.1.
+The envelope names the manufacturer as sender and the route with `dpv:hasApplicableLaw` (R3).
+
+<div class="example" highlight="turtle" id="health-h1">
+Trust Envelope from the manufacturer to Alice's vault (H1)
+```turtle
+ex:envelope-h1 a te:TrustEnvelope ;
+    dcterms:issued "2026-03-01T08:00:00Z"^^xsd:dateTime ;
+    dpv:hasData ex:alice-glucose-readings ;
+    odrl:hasPolicy ex:policy-h1 ;
+    te:provenance ex:dataProvenance-h1 , ex:policyProvenance-h1 ;
+    te:sign ex:signedEnvelope-h1 .
+
+ex:dataProvenance-h1 a te:DataProvenance ;
+    te:sender ex:glucoco-manufacturer ;                 # R3: disclosing party
+    dpv:hasDataSubject ex:alice ;
+    te:sign ex:signedDataProvenance-h1 .
+
+ex:policyProvenance-h1 a te:PolicyProvenance ;
+    te:recipient ex:alice ;
+    te:rightsHolder ex:alice ;
+    te:sign ex:signedPolicyProvenance-h1 .
+
+ex:policy-h1 a odrl:Agreement ;
+    odrl:uid ex:policy-h1 ;
+    dpv:hasApplicableLaw ex:DataAct-A4-1 ;              # R3: route (a), on request
+    odrl:permission [
+        odrl:assigner ex:glucoco-manufacturer ;
+        odrl:assignee ex:alice ;
+        odrl:action   odrl:use ;
+        odrl:target   ex:alice-glucose-readings ;
+        odrl:constraint [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
+                          odrl:rightOperand dpv:ServiceProvision ] ] .
+
+ex:DataAct-A3-1 a skos:Concept ; skos:broader ex:DataAct-RouteA ;
+    rdfs:label "Data Act Art. 3.1, direct access by design"@en .
+ex:DataAct-A4-1 a skos:Concept ; skos:broader ex:DataAct-RouteA ;
+    rdfs:label "Data Act Art. 4.1, access on request where direct access is not possible"@en .
+ex:DataAct-A5-1 a skos:Concept ; skos:broader ex:DataAct-RouteB ;
+    rdfs:label "Data Act Art. 5.1, making data available to a third party at the user's request"@en .
+```
+</div>
+
+**Primary use (H2).**
+Alice's GP reads the last 30 days of readings and her record copy from the vault to prepare a consultation,
+under GDPR Art. 6.1(e) with Art. 9.2(h).
+The envelope records which right of access produced the vault's copy of the record (R2)
+and the legal basis, purpose and minimised target of the read (R1).
+
+<div class="example" highlight="turtle" id="health-h2">
+Trust Envelope from Alice's vault to her GP (H2)
+```turtle
+ex:envelope-h2 a te:TrustEnvelope ;
+    dcterms:issued "2026-03-20T10:30:00Z"^^xsd:dateTime ;
+    dpv:hasData ex:alice-glucose-readings-30d , ex:alice-record-copy ;
+    odrl:hasPolicy ex:policy-h2 ;
+    te:provenance ex:dataProvenance-h2 , ex:policyProvenance-h2 ;
+    te:sign ex:signedEnvelope-h2 .
+
+ex:dataProvenance-h2 a te:DataProvenance ;
+    te:sender ex:vault-alice ;
+    dpv:hasDataSubject ex:alice ;
+    te-legal:rightsExercise ex:access-2026-03-11 ;      # R2
+    te:sign ex:signedDataProvenance-h2 .
+
+ex:access-2026-03-11 a dpv:RightExerciseActivity ;
+    dcterms:date "2026-03-11"^^xsd:date ;
+    dpv:hasRight eu-gdpr:A15 , eu-ehds:A3 .             # both rights exercised
+
+ex:policyProvenance-h2 a te:PolicyProvenance ;
+    te:recipient ex:gp-practice ;
+    te:rightsHolder ex:alice ;
+    te:sign ex:signedPolicyProvenance-h2 .
+
+ex:policy-h2 a odrl:Agreement ;
+    odrl:uid ex:policy-h2 ;
+    odrl:permission [
+        odrl:assigner ex:vault-alice ;
+        odrl:assignee ex:gp-practice ;
+        odrl:action   odrl:read ;
+        odrl:target   ex:alice-glucose-readings-30d ;   # R1: minimisation, last 30 days only
+        odrl:constraint [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ;
+                          odrl:rightOperand eu-gdpr:A6-1-e ] ,                 # R1
+                        [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ;
+                          odrl:rightOperand eu-gdpr:A9-2-h ] ,                 # R1
+                        [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
+                          odrl:rightOperand ex:ProvisionOfCare ] ] .
+
+ex:ProvisionOfCare a dpv:Purpose ; skos:broader dpv:ServiceProvision ;
+    rdfs:comment "Provision of health care, GDPR Art. 9.2(h)."@en .
+```
+</div>
+
+Note: The legal bases in H2 suit a GP in a public health system. A private practice could rely on GDPR Art. 6.1(b) instead.
+
+**Secondary use (H3).**
+The vault releases part of Alice's data to a research institution on her explicit consent,
+under GDPR Art. 6.1(a) with Art. 9.2(a).
+This is the full envelope behind the trimmed example in [[#te-legal-example]].
+It answers R1, R2, R4, R5 and R6.
+
+<div class="example" highlight="turtle" id="health-h3">
+Trust Envelope from Alice's vault to a research institution (H3)
+```turtle
+ex:envelope-42 a te:TrustEnvelope ;
+    dcterms:issued "2026-04-02T09:00:00Z"^^xsd:dateTime ;
+    dpv:hasData ex:alice-research-data ;
+    odrl:hasPolicy ex:grant-88 ;
+    te:provenance ex:dataProvenance-42 , ex:policyProvenance-42 ;
+    te:sign ex:signedEnvelope-42 .
+
+ex:alice-glucose-readings odrl:partOf ex:alice-research-data .
+ex:alice-record-extract odrl:partOf ex:alice-research-data .
+
+ex:dataProvenance-42 a te:DataProvenance ;
+    te:sender ex:vault-alice ;
+    dpv:hasDataSubject ex:alice ;
+    te-legal:rightsExercise ex:access-2026-03-11 ;      # R2
+    te:sign ex:signedDataProvenance-42 .
+
+ex:access-2026-03-11 a dpv:RightExerciseActivity ;
+    dcterms:date "2026-03-11"^^xsd:date ;
+    dpv:hasRight eu-gdpr:A15 , eu-ehds:A3 ;
+    dpv:hasData ex:alice-record-extract .
+
+ex:policyProvenance-42 a te:PolicyProvenance ;
+    te:recipient ex:research-institution ;
+    te:rightsHolder ex:alice ;
+    te-legal:request ex:request-88 ;                    # R4
+    te:sign ex:signedPolicyProvenance-42 .
+
+ex:request-88 a sotw:EvaluationRequest ;               # R4: as asked
+    sotw:requestingParty ex:research-institution ;
+    sotw:requestedAction odrl:use ;
+    sotw:requestedTarget ex:alice-research-data ;
+    sotw:context [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:isA ;
+                   odrl:rightOperand dpv:ResearchAndDevelopment ] .
+
+ex:grant-88 a odrl:Agreement ;                         # R5: as granted
+    odrl:uid ex:grant-88 ;
+    odrl:permission [
+        odrl:assigner ex:vault-alice ;
+        odrl:assignee ex:research-institution ;
+        odrl:action   odrl:use ;
+        odrl:target   ex:alice-research-data ;
+        te-legal:stage te-legal:Evaluation ;            # R5
+        odrl:constraint [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ;
+                          odrl:rightOperand eu-gdpr:A6-1-a ] ,                 # R1
+                        [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ;
+                          odrl:rightOperand eu-gdpr:A9-2-a ] ,                 # R1
+                        [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
+                          odrl:rightOperand ex:glycaemic-instability-algorithm ] ,
+                        [ odrl:leftOperand odrl:dateTime ; odrl:operator odrl:lteq ;
+                          odrl:rightOperand "2027-03-11"^^xsd:date ] ;
+        odrl:duty [ a odrl:Duty ; odrl:action odrl:inform ] ,                  # R6
+                  [ a odrl:Duty ; odrl:action te-legal:honourRetraction ] ] ;  # R6
+    odrl:prohibition [
+        odrl:assignee ex:research-institution ;
+        odrl:action   odrl:distribute ;
+        odrl:target   ex:alice-research-data ] .
+
+ex:glycaemic-instability-algorithm a dpv:Purpose ;
+    skos:broader dpv:ResearchAndDevelopment ;
+    rdfs:comment "Training, testing and evaluation of an algorithm flagging glycaemic instability, EHDS Art. 53.1(e)(ii)."@en .
+```
+</div>
+
+Note: Under the [[EHDS]], secondary use can also go through a health data access body. That route gives a vault no role, so it is out of scope here.
+
+
 Legal Considerations {#legal}
 =============================
 

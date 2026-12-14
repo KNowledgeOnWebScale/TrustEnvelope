@@ -114,6 +114,7 @@ Commonly used namespace prefixes used in this specification:
 ```turtle
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dpv:     <https://w3id.org/dpv#> .
+@prefix dpv-odrl: <https://w3id.org/dpv/mappings/odrl#> .
 @prefix eu-dga:  <https://w3id.org/dpv/legal/eu/dga#> .
 @prefix eu-ehds: <https://w3id.org/dpv/legal/eu/ehds#> .
 @prefix eu-gdpr: <https://w3id.org/dpv/legal/eu/gdpr#> .
@@ -379,23 +380,23 @@ Note: Meets R6. Used as the action of an odrl:Duty.
 ## Requirements met by existing terms ## {#te-legal-existing-terms}
 
 **Legal basis (R1).**
-An ODRL constraint with the left operand `dpv:LegalBasis`, the operator `odrl:isAllOf` and the GDPR provisions as right operands
-records both the Art. 6.1 basis and the Art. 9.2 condition.
-This form follows the study the requirements come from [[TE-LEGAL-2026]].
+Two ODRL constraints record the legal basis.
+Each has the left operand `dpv-odrl:LegalBasis` and the operator `odrl:eq`.
+One names the Art. 6.1 basis and the other names the Art. 9.2 condition.
+This follows a published mapping between DPV and ODRL [[DPV-ODRL-2026]].
 
 <div class="example" highlight="turtle" id="te-legal-legal-basis">
 ```turtle
 ex:grant-88 odrl:permission [
     odrl:constraint [
-        odrl:leftOperand  dpv:LegalBasis ;
-        odrl:operator     odrl:isAllOf ;
-        odrl:rightOperand eu-gdpr:A6-1-a , eu-gdpr:A9-2-a ] ] .
+        odrl:leftOperand  dpv-odrl:LegalBasis ;
+        odrl:operator     odrl:eq ;
+        odrl:rightOperand eu-gdpr:A6-1-a ] , [
+        odrl:leftOperand  dpv-odrl:LegalBasis ;
+        odrl:operator     odrl:eq ;
+        odrl:rightOperand eu-gdpr:A9-2-a ] ] .
 ```
 </div>
-
-<mark>TODO:</mark> The form of this constraint is not settled.
-A published mapping between DPV and ODRL uses a different left operand and allows only `odrl:isA`, `odrl:eq` and `odrl:neq` with it [[DPV-ODRL-2026]].
-The snippet and the example in [[#te-legal-example]] will follow whichever form is agreed.
 
 **Data Act route (R3).**
 The policy names the provision it relies on with `dpv:hasApplicableLaw`.
@@ -453,8 +454,10 @@ ex:grant-88 a odrl:Agreement ;                                      # as granted
   odrl:permission [ odrl:assigner ex:vault-alice ; odrl:assignee ex:research-institution ;
     odrl:action odrl:use ; odrl:target ex:alice-research-data ;
     te-legal:stage te-legal:Evaluation ;                            # R5
-    odrl:constraint [ odrl:leftOperand dpv:LegalBasis ; odrl:operator odrl:isAllOf ;
-                      odrl:rightOperand eu-gdpr:A6-1-a , eu-gdpr:A9-2-a ] ,      # R1
+    odrl:constraint [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ;
+                      odrl:rightOperand eu-gdpr:A6-1-a ] ,                         # R1
+                    [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ;
+                      odrl:rightOperand eu-gdpr:A9-2-a ] ,                         # R1
                     [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
                       odrl:rightOperand ex:glycaemic-instability-algorithm ] ,
                     [ odrl:leftOperand odrl:dateTime ; odrl:operator odrl:lteq ;

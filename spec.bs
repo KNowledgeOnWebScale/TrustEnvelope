@@ -81,9 +81,11 @@ Commonly used namespace prefixes used in this specification:
 ```turtle
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dpv:     <http://www.w3.org/ns/dpv#> .
+@prefix eu-dga:  <https://w3id.org/dpv/legal/eu/dga#> .
 @prefix ex:      <http://example.org/> .
 @prefix odrl:    <http://www.w3.org/ns/odrl/2/> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sign:    <https://example.org/signature#> .
 @prefix sosa:    <http://www.w3.org/ns/sosa/> .
 @prefix ssn:     <http://www.w3.org/ns/ssn/> .
 @prefix te:      <https://w3id.org/trustenvelope#> .

@@ -54,11 +54,11 @@ Repository: https://github.com/KNowledgeOnWebScale/TrustEnvelope
   },
   "ehds": {
     "href": "http://data.europa.eu/eli/reg/2025/327/oj",
-    "title": "Regulation (EU) 2025/327 of the European Parliament and of the Council of 11 February 2025 on the European Health Data Space (European Health Data Space Regulation)"
+    "title": "Regulation (EU) 2025/327 of the European Parliament and of the Council of 11 February 2025 on the European Health Data Space and amending Directive 2011/24/EU and Regulation (EU) 2024/2847"
   },
   "data-act": {
     "href": "http://data.europa.eu/eli/reg/2023/2854/oj",
-    "title": "Regulation (EU) 2023/2854 of the European Parliament and of the Council of 13 December 2023 on harmonised rules on fair access to and use of data (Data Act)"
+    "title": "Regulation (EU) 2023/2854 of the European Parliament and of the Council of 13 December 2023 on harmonised rules on fair access to and use of data and amending Regulation (EU) 2017/2394 and Directive (EU) 2020/1828 (Data Act)"
   },
   "dpv": {
     "href": "https://w3id.org/dpv",

@@ -80,7 +80,7 @@ The following terms are used to describe concepts in this specification.
 Commonly used namespace prefixes used in this specification:
 ```turtle
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix dpv:     <http://www.w3.org/ns/dpv#> .
+@prefix dpv:     <https://w3id.org/dpv#> .
 @prefix eu-dga:  <https://w3id.org/dpv/legal/eu/dga#> .
 @prefix ex:      <http://example.org/> .
 @prefix odrl:    <http://www.w3.org/ns/odrl/2/> .

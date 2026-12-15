@@ -6,6 +6,7 @@ Status: LD
 Editor: Wout Slabbinck, Ghent University - imec http://idlab.ugent.be/, wout.slabbinck@ugent.be
 Editor: Beatriz Esteves, Ghent University - imec http://idlab.ugent.be/, beatriz.esteves@ugent.be
 Editor: Ruben Verborgh, Ghent University - imec http://idlab.ugent.be/, ruben.verborgh@ugent.be
+Editor: Marlin Kisia, Ghent University - imec http://idlab.ugent.be/
 Abstract: A Trust Envelope is a unique data document, timestamped and digitally signed by a sender, that represents a singular act of associating a data unit with context specific to an actual or proposed processing of the data unit by the recipient. 
 Markup Shorthands: markdown yes, css no
 URL: https://w3id.org/trustenvelope
@@ -388,21 +389,18 @@ Note: Meets R6. Used as the action of an odrl:Duty.
 ## Requirements met by existing terms ## {#te-legal-existing-terms}
 
 **Legal basis (R1).**
-Two ODRL constraints record the legal basis.
-Each has the left operand `dpv-odrl:LegalBasis` and the operator `odrl:eq`.
-One names the Art. 6.1 basis and the other names the Art. 9.2 condition.
-This follows a published mapping between DPV and ODRL [[DPV-ODRL-2026]].
+One ODRL constraint records the legal basis.
+Its left operand is `dpv-odrl:LegalBasis` and its operator is `odrl:isAllOf`.
+Its right operand is a list that holds the Art. 6.1 basis and the Art. 9.2 condition, so both must apply.
+The left operand comes from a published mapping between DPV and ODRL [[DPV-ODRL-2026]].
 
 <div class="example" highlight="turtle" id="te-legal-legal-basis">
 ```turtle
 ex:grant-88 odrl:permission [
     odrl:constraint [
         odrl:leftOperand  dpv-odrl:LegalBasis ;
-        odrl:operator     odrl:eq ;
-        odrl:rightOperand eu-gdpr:A6-1-a ] , [
-        odrl:leftOperand  dpv-odrl:LegalBasis ;
-        odrl:operator     odrl:eq ;
-        odrl:rightOperand eu-gdpr:A9-2-a ] ] .
+        odrl:operator     odrl:isAllOf ;
+        odrl:rightOperand ( eu-gdpr:A6-1-a eu-gdpr:A9-2-a ) ] ] .
 ```
 </div>
 
@@ -453,19 +451,17 @@ ex:policyProvenance-42 a te:PolicyProvenance ; te:recipient ex:research-institut
   te-legal:request ex:request-88 .                                  # R4
 
 ex:request-88 a sotw:EvaluationRequest ;             # as asked
-  sotw:requestingParty ex:research-institution ; sotw:requestedAction odrl:use ;
-  sotw:requestedTarget ex:alice-research-data ;
-  sotw:context [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:isA ;
-                 odrl:rightOperand dpv:ResearchAndDevelopment ] .
+  sotw:evaluatedParty ex:research-institution ; sotw:evaluatedAction odrl:use ;
+  sotw:evaluatedTarget ex:alice-research-data ;
+  sotw:requestParameter [ a sotw:RequestParameter ; sotw:describesFeature odrl:purpose ;
+                          sotw:value dpv:ResearchAndDevelopment ] .
 
 ex:grant-88 a odrl:Agreement ;                                      # as granted
   odrl:permission [ odrl:assigner ex:vault-alice ; odrl:assignee ex:research-institution ;
     odrl:action odrl:use ; odrl:target ex:alice-research-data ;
     te-legal:stage te-legal:Evaluation ;                            # R5
-    odrl:constraint [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ;
-                      odrl:rightOperand eu-gdpr:A6-1-a ] ,                         # R1
-                    [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ;
-                      odrl:rightOperand eu-gdpr:A9-2-a ] ,                         # R1
+    odrl:constraint [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:isAllOf ;
+                      odrl:rightOperand ( eu-gdpr:A6-1-a eu-gdpr:A9-2-a ) ] ,      # R1
                     [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
                       odrl:rightOperand ex:glycaemic-instability-algorithm ] ,
                     [ odrl:leftOperand odrl:dateTime ; odrl:operator odrl:lteq ;
@@ -919,10 +915,8 @@ ex:policy-h2 a odrl:Agreement ;
         odrl:assignee ex:gp-practice ;
         odrl:action   odrl:read ;
         odrl:target   ex:alice-glucose-readings-30d ;   # R1: minimisation, last 30 days only
-        odrl:constraint [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ;
-                          odrl:rightOperand eu-gdpr:A6-1-e ] ,                 # R1
-                        [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ;
-                          odrl:rightOperand eu-gdpr:A9-2-h ] ,                 # R1
+        odrl:constraint [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:isAllOf ;
+                          odrl:rightOperand ( eu-gdpr:A6-1-e eu-gdpr:A9-2-h ) ] ,  # R1
                         [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
                           odrl:rightOperand ex:ProvisionOfCare ] ] .
 
@@ -970,11 +964,12 @@ ex:policyProvenance-42 a te:PolicyProvenance ;
     te:sign ex:signedPolicyProvenance-42 .
 
 ex:request-88 a sotw:EvaluationRequest ;               # R4: as asked
-    sotw:requestingParty ex:research-institution ;
-    sotw:requestedAction odrl:use ;
-    sotw:requestedTarget ex:alice-research-data ;
-    sotw:context [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:isA ;
-                   odrl:rightOperand dpv:ResearchAndDevelopment ] .
+    sotw:evaluatedParty ex:research-institution ;
+    sotw:evaluatedAction odrl:use ;
+    sotw:evaluatedTarget ex:alice-research-data ;
+    sotw:requestParameter [ a sotw:RequestParameter ;
+                            sotw:describesFeature odrl:purpose ;
+                            sotw:value dpv:ResearchAndDevelopment ] .
 
 ex:grant-88 a odrl:Agreement ;                         # R5: as granted
     odrl:uid ex:grant-88 ;
@@ -984,10 +979,8 @@ ex:grant-88 a odrl:Agreement ;                         # R5: as granted
         odrl:action   odrl:use ;
         odrl:target   ex:alice-research-data ;
         te-legal:stage te-legal:Evaluation ;            # R5
-        odrl:constraint [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ;
-                          odrl:rightOperand eu-gdpr:A6-1-a ] ,                 # R1
-                        [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ;
-                          odrl:rightOperand eu-gdpr:A9-2-a ] ,                 # R1
+        odrl:constraint [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:isAllOf ;
+                          odrl:rightOperand ( eu-gdpr:A6-1-a eu-gdpr:A9-2-a ) ] ,  # R1
                         [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
                           odrl:rightOperand ex:glycaemic-instability-algorithm ] ,
                         [ odrl:leftOperand odrl:dateTime ; odrl:operator odrl:lteq ;

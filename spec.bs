@@ -6,6 +6,7 @@ Status: LD
 Editor: Wout Slabbinck, Ghent University - imec http://idlab.ugent.be/, wout.slabbinck@ugent.be
 Editor: Beatriz Esteves, Ghent University - imec http://idlab.ugent.be/, beatriz.esteves@ugent.be
 Editor: Ruben Verborgh, Ghent University - imec http://idlab.ugent.be/, ruben.verborgh@ugent.be
+Editor: Marlin Kisia, Ghent University - imec http://idlab.ugent.be/, marlinudo.kisia@ugent.be
 Abstract: A Trust Envelope is a unique data document, timestamped and digitally signed by a sender, that represents a singular act of associating a data unit with context specific to an actual or proposed processing of the data unit by the recipient. 
 Markup Shorthands: markdown yes, css no
 URL: https://w3id.org/trustenvelope
@@ -31,6 +32,39 @@ Repository: https://github.com/KNowledgeOnWebScale/TrustEnvelope
   "ccpa": {
     "href": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201720180AB375",
     "title": "California Consumer Privacy Act"
+  },
+  "te-legal-2026": {
+    "title": "Trusted Data Exchanges Across Regulatory Boundaries: Extending Trust Envelopes for Health Data under the GDPR, Data Act and EHDS",
+    "authors": [
+      "Kisia, M.",
+      "Verborgh, R.",
+      "Esteves, B."
+    ],
+    "publisher": "IFIP Summer School 2026, post-proceedings (in press)",
+    "date": "2026"
+  },
+  "dpv-odrl-2026": {
+    "href": "https://www.w3.org/2026/ODRLWS/PP/07-Estevez-Pandit-dpv-odrl.pdf",
+    "title": "Bridging DPV and ODRL for Legally-Oriented Usage Control in Data Spaces",
+    "authors": [
+      "Esteves, B.",
+      "Pandit, H. J."
+    ],
+    "publisher": "Fourth International Workshop on Semantics in Dataspaces (SDS 2026)",
+    "date": "2026"
+  },
+  "ehds": {
+    "href": "http://data.europa.eu/eli/reg/2025/327/oj",
+    "title": "Regulation (EU) 2025/327 of the European Parliament and of the Council of 11 February 2025 on the European Health Data Space and amending Directive 2011/24/EU and Regulation (EU) 2024/2847"
+  },
+  "data-act": {
+    "href": "http://data.europa.eu/eli/reg/2023/2854/oj",
+    "title": "Regulation (EU) 2023/2854 of the European Parliament and of the Council of 13 December 2023 on harmonised rules on fair access to and use of data and amending Regulation (EU) 2017/2394 and Directive (EU) 2020/1828 (Data Act)"
+  },
+  "dpv": {
+    "href": "https://w3id.org/dpv",
+    "title": "Data Privacy Vocabulary (DPV)",
+    "publisher": "W3C Data Privacy Vocabularies and Controls Community Group"
   },
   "lot": {
     "href": "https://doi.org/10.1016/j.engappai.2022.104755",
@@ -80,13 +114,22 @@ The following terms are used to describe concepts in this specification.
 Commonly used namespace prefixes used in this specification:
 ```turtle
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix dpv:     <http://www.w3.org/ns/dpv#> .
+@prefix dpv:     <https://w3id.org/dpv#> .
+@prefix dpv-odrl: <https://w3id.org/dpv/mappings/odrl#> .
+@prefix eu-dga:  <https://w3id.org/dpv/legal/eu/dga#> .
+@prefix eu-ehds: <https://w3id.org/dpv/legal/eu/ehds#> .
+@prefix eu-gdpr: <https://w3id.org/dpv/legal/eu/gdpr#> .
 @prefix ex:      <http://example.org/> .
 @prefix odrl:    <http://www.w3.org/ns/odrl/2/> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sign:    <https://example.org/signature#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix sosa:    <http://www.w3.org/ns/sosa/> .
+@prefix sotw:    <https://w3id.org/force/sotw#> .
 @prefix ssn:     <http://www.w3.org/ns/ssn/> .
 @prefix te:      <https://w3id.org/trustenvelope#> .
+@prefix te-legal: <https://w3id.org/trustenvelope/legal/eu#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 ```
 
@@ -205,6 +248,231 @@ Definition: Denotes information about digital signatures.
 Domain: [te:TrustEnvelope](https://w3id.org/trustenvelope#TrustEnvelope), [te:DataProvenance](https://w3id.org/trustenvelope#DataProvenance), [te:PolicyProvenance](https://w3id.org/trustenvelope#PolicyProvenance)
 Range: [xsd:anyURI](http://www.w3.org/2001/XMLSchema#anyURI)
 </pre>
+
+Legal extension (te-legal) {#te-legal}
+======================================
+
+*This section is non-normative. It is a proposal under review.*
+
+## Purpose ## {#te-legal-purpose}
+
+One exchange of personal data can fall under several EU instruments at once.
+A copy of a health record can reach a person's vault through the right of access of the [[GDPR]] or of the [[EHDS]],
+while readings from a connected device reach the same vault through the [[DATA-ACT]].
+When the vault later releases that data, the envelope needs a few more terms
+to show which right of access was exercised, which request preceded a grant
+and which stage of processing a release serves.
+This section proposes those terms.
+Its requirements come from a study of health data exchanges across the three instruments [[TE-LEGAL-2026]].
+
+<figure id="te-legal-model">
+<img src="./img/te-legal-model.svg" width="882" height="422">
+<figcaption>The Trust Envelope model with the proposed te-legal additions in blue</figcaption>
+</figure>
+
+Legal Basis and Purpose are blue because this extension requires them on every permission.
+Both reuse existing DPV and ODRL terms ([[#te-legal-existing-terms]], [[#te-legal-constraint]]).
+
+## Namespace ## {#te-legal-namespace}
+
+The extension uses the prefix `te-legal:` for the namespace `https://w3id.org/trustenvelope/legal/eu#`.
+The prefix is also listed in [[#namespaces]].
+
+Note: The namespace does not resolve yet. A redirect under `https://w3id.org/trustenvelope/` is pending.
+
+## Requirements ## {#te-legal-requirements}
+
+- **R1.** The GDPR Art. 6.1 basis and Art. 9.2 condition of an exchange, with its purpose and minimisation limits, can be checked independently of later processing.
+    Existing terms meet it: see [[#te-legal-existing-terms]].
+- **R2.** The envelope shows which right of access produced the disclosed copy: GDPR Art. 15, EHDS Art. 3 or both.
+    This needs an addition: `te-legal:rightsExercise`.
+- **R3.** The envelope shows who disclosed the data and by which Data Act route: Art. 3.1 or Art. 4.1 to the user, or Art. 5 to a third party.
+    Existing terms meet it: `te:sender` and `dpv:hasApplicableLaw`.
+- **R4.** The envelope shows the request that opened a secondary use, with its stated purpose.
+    This needs an addition: `te-legal:request`.
+- **R5.** The envelope shows the grant with the purpose granted, the data covered, the validity period and the processing stage, held apart from the requested purpose.
+    ODRL covers purpose, target and validity. The stage needs an addition: `te-legal:stage` and its concepts.
+- **R6.** The duties attached to a grant can be checked while the grant is valid.
+    ODRL duties meet it. This extension adds one action, `te-legal:honourRetraction`, for the duty that follows a withdrawal.
+
+## Terms ## {#te-legal-terms}
+
+### Rights exercise ### {#te-legal-rightsExercise}
+
+<pre class=simpledef>
+IRI: [te-legal:rightsExercise](https://w3id.org/trustenvelope/legal/eu#rightsExercise)
+Label: Rights exercise
+Type: [rdf:Property](http://www.w3.org/1999/02/22-rdf-syntax-ns#Property)
+Definition: Links data provenance to the record of the data subject right whose exercise produced the disclosed copy of the data, such as the right of access of GDPR Art. 15 or EHDS Art. 3.
+Domain: [te:DataProvenance](https://w3id.org/trustenvelope#DataProvenance)
+Range: [dpv:RightExerciseActivity](https://w3id.org/dpv#RightExerciseActivity)
+Note: Meets R2. The record names the right with dpv:hasRight. It can be limited to part of the data with dpv:hasData.
+</pre>
+
+### Request ### {#te-legal-request}
+
+<pre class=simpledef>
+IRI: [te-legal:request](https://w3id.org/trustenvelope/legal/eu#request)
+Label: Request
+Type: [rdf:Property](http://www.w3.org/1999/02/22-rdf-syntax-ns#Property)
+Definition: Links policy provenance to the request that preceded the policy the envelope carries.
+Domain: [te:PolicyProvenance](https://w3id.org/trustenvelope#PolicyProvenance)
+Range: [sotw:EvaluationRequest](https://w3id.org/force/sotw#EvaluationRequest)
+Note: Meets R4. The request keeps the purpose as asked, so a reader can compare it with the purpose as granted.
+</pre>
+
+### Stage ### {#te-legal-stage}
+
+<pre class=simpledef>
+IRI: [te-legal:stage](https://w3id.org/trustenvelope/legal/eu#stage)
+Label: Stage
+Type: [rdf:Property](http://www.w3.org/1999/02/22-rdf-syntax-ns#Property)
+Definition: The stage of processing that a permission allows.
+Domain: [odrl:Permission](http://www.w3.org/ns/odrl/2/Permission)
+Range: [skos:Concept](http://www.w3.org/2004/02/skos/core#Concept)
+Note: Meets R5. Values come from the [[#te-legal-ProcessingStages]] scheme.
+</pre>
+
+### Processing stages ### {#te-legal-ProcessingStages}
+
+<pre class=simpledef>
+IRI: [te-legal:ProcessingStages](https://w3id.org/trustenvelope/legal/eu#ProcessingStages)
+Label: Processing stages
+Type: [skos:ConceptScheme](http://www.w3.org/2004/02/skos/core#ConceptScheme)
+Definition: The stages of processing that EHDS Art. 53.1(e)(ii) names together for algorithms: training, testing and evaluation.
+Note: Proposed name and definition, for the editors to review.
+</pre>
+
+### Training ### {#te-legal-Training}
+
+<pre class=simpledef>
+IRI: [te-legal:Training](https://w3id.org/trustenvelope/legal/eu#Training)
+Label: Training
+Type: [skos:Concept](http://www.w3.org/2004/02/skos/core#Concept)
+Definition: The stage in which data is used to fit an algorithm or model.
+In scheme: [te-legal:ProcessingStages](https://w3id.org/trustenvelope/legal/eu#ProcessingStages)
+Note: Proposed name and definition, for the editors to review.
+</pre>
+
+### Testing ### {#te-legal-Testing}
+
+<pre class=simpledef>
+IRI: [te-legal:Testing](https://w3id.org/trustenvelope/legal/eu#Testing)
+Label: Testing
+Type: [skos:Concept](http://www.w3.org/2004/02/skos/core#Concept)
+Definition: The stage in which data is used to check an algorithm or model during its development.
+In scheme: [te-legal:ProcessingStages](https://w3id.org/trustenvelope/legal/eu#ProcessingStages)
+Note: Proposed name and definition, for the editors to review.
+</pre>
+
+### Evaluation ### {#te-legal-Evaluation}
+
+<pre class=simpledef>
+IRI: [te-legal:Evaluation](https://w3id.org/trustenvelope/legal/eu#Evaluation)
+Label: Evaluation
+Type: [skos:Concept](http://www.w3.org/2004/02/skos/core#Concept)
+Definition: The stage in which data is used to assess a developed algorithm or model.
+In scheme: [te-legal:ProcessingStages](https://w3id.org/trustenvelope/legal/eu#ProcessingStages)
+Note: Proposed name and definition, for the editors to review.
+</pre>
+
+### Honour retraction ### {#te-legal-honourRetraction}
+
+<pre class=simpledef>
+IRI: [te-legal:honourRetraction](https://w3id.org/trustenvelope/legal/eu#honourRetraction)
+Label: Honour retraction
+Type: [odrl:Action](http://www.w3.org/ns/odrl/2/Action)
+Definition: Once the data subject withdraws a grant, the recipient stops the processing that the grant allowed. Withdrawal of consent under GDPR Art. 7.3 is one case.
+Note: Meets R6. Used as the action of an odrl:Duty.
+</pre>
+
+## Requirements met by existing terms ## {#te-legal-existing-terms}
+
+**Legal basis (R1).**
+One ODRL constraint records the legal basis.
+Its left operand is `dpv-odrl:LegalBasis` and its operator is `odrl:isAllOf`.
+Its right operand is a list that holds the Art. 6.1 basis and the Art. 9.2 condition, so both must apply.
+The left operand comes from a published mapping between DPV and ODRL [[DPV-ODRL-2026]].
+
+<div class="example" highlight="turtle" id="te-legal-legal-basis">
+```turtle
+ex:grant-88 odrl:permission [
+    odrl:constraint [
+        odrl:leftOperand  dpv-odrl:LegalBasis ;
+        odrl:operator     odrl:isAllOf ;
+        odrl:rightOperand ( eu-gdpr:A6-1-a eu-gdpr:A9-2-a ) ] ] .
+```
+</div>
+
+**Data Act route (R3).**
+The policy names the provision it relies on with `dpv:hasApplicableLaw`.
+The disclosing party is the existing `te:sender` of the data provenance.
+
+<div class="example" highlight="turtle" id="te-legal-data-act-route">
+```turtle
+ex:policy-h1 dpv:hasApplicableLaw ex:DataAct-A4-1 .
+
+ex:DataAct-A4-1 a skos:Concept ;
+    skos:broader ex:DataAct-RouteA ;
+    rdfs:label "Data Act Art. 4.1, access on request where direct access is not possible"@en .
+```
+</div>
+
+## Profile constraint ## {#te-legal-constraint}
+
+In an envelope that uses this extension, each `odrl:Permission` of the envelope's policy has an `odrl:purpose` constraint
+whose right operand is a purpose from the Data Privacy Vocabulary [[DPV]]: `dpv:Purpose` or a narrower concept.
+This supports R1, R5 and R6.
+It is a constraint of this extension's profile.
+The core model stays as it is. Envelopes that do not use `te-legal` are not bound by it.
+
+## Example ## {#te-legal-example}
+
+A person's vault releases part of its data to a research institution,
+on the person's explicit consent under GDPR Art. 6.1(a) with Art. 9.2(a).
+The released data has two parts.
+The glucose readings came into the vault through the Data Act.
+The record extract comes from the copy the person obtained under GDPR Art. 15 and EHDS Art. 3,
+so the rights-exercise record covers only the extract.
+
+<div class="example" highlight="turtle" id="te-legal-h3">
+```turtle
+ex:envelope-42 a te:TrustEnvelope ; dpv:hasData ex:alice-research-data ;
+  odrl:hasPolicy ex:grant-88 ; te:provenance ex:dataProvenance-42 , ex:policyProvenance-42 .
+ex:alice-glucose-readings odrl:partOf ex:alice-research-data .     # in through the Data Act
+ex:alice-record-extract odrl:partOf ex:alice-research-data .       # part of the GP's record
+
+ex:dataProvenance-42 a te:DataProvenance ; te:sender ex:vault-alice ;
+  dpv:hasDataSubject ex:alice ; te-legal:rightsExercise ex:access-2026-03-11 .     # R2
+ex:access-2026-03-11 a dpv:RightExerciseActivity ; dpv:hasRight eu-gdpr:A15 , eu-ehds:A3 ;
+  dpv:hasData ex:alice-record-extract .
+
+ex:policyProvenance-42 a te:PolicyProvenance ; te:recipient ex:research-institution ;
+  te-legal:request ex:request-88 .                                  # R4
+
+ex:request-88 a sotw:EvaluationRequest ;             # as asked
+  sotw:evaluatedParty ex:research-institution ; sotw:evaluatedAction odrl:use ;
+  sotw:evaluatedTarget ex:alice-research-data ;
+  sotw:requestParameter [ a sotw:RequestParameter ; sotw:describesFeature odrl:purpose ;
+                          sotw:value dpv:ResearchAndDevelopment ] .
+
+ex:grant-88 a odrl:Agreement ;                                      # as granted
+  odrl:permission [ odrl:assigner ex:vault-alice ; odrl:assignee ex:research-institution ;
+    odrl:action odrl:use ; odrl:target ex:alice-research-data ;
+    te-legal:stage te-legal:Evaluation ;                            # R5
+    odrl:constraint [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:isAllOf ;
+                      odrl:rightOperand ( eu-gdpr:A6-1-a eu-gdpr:A9-2-a ) ] ,      # R1
+                    [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
+                      odrl:rightOperand ex:glycaemic-instability-algorithm ] ,
+                    [ odrl:leftOperand odrl:dateTime ; odrl:operator odrl:lteq ;
+                      odrl:rightOperand "2027-03-11"^^xsd:date ] ;
+    odrl:duty [ odrl:action odrl:inform ] ,
+              [ odrl:action te-legal:honourRetraction ] ] ;         # R6
+  odrl:prohibition [ odrl:assignee ex:research-institution ; odrl:action odrl:distribute ;
+    odrl:target ex:alice-research-data ] .
+```
+</div>
+
 
 Materialization {#materialization}
 ==================================
@@ -555,6 +823,183 @@ ex:signedPolicyProvenance3 a sign:Signature ;
 </div>
 
 Note: The signatures [above](#signatures-2) its structure is influenced by [RDF context associations](https://knowledgeonwebscale.github.io/rdf-context-associations/). Though currently, proper selection trough asserting a set of triples is not performed properly.
+
+## Health data exchange across the GDPR, Data Act and EHDS ## {#health-data}
+
+<em>This example is non-normative. It uses the proposed terms of [[#te-legal]].</em>
+
+Alice wears a glucose sensor and keeps her health data in a personal data vault that she runs.
+Her data passes through three hand-offs, each under a different instrument.
+Each envelope answers the requirements of [[#te-legal-requirements]] that apply to its hand-off.
+Signatures are left out. They follow the pattern of [[#age-restricted-goods]].
+
+**Ingestion (H1).**
+The sensor's manufacturer, as Data Act data holder, makes Alice's readings available to her on request under Data Act Art. 4.1.
+The envelope names the manufacturer as sender and the route with `dpv:hasApplicableLaw` (R3).
+
+<div class="example" highlight="turtle" id="health-h1">
+Trust Envelope from the manufacturer to Alice's vault (H1)
+```turtle
+ex:envelope-h1 a te:TrustEnvelope ;
+    dcterms:issued "2026-03-01T08:00:00Z"^^xsd:dateTime ;
+    dpv:hasData ex:alice-glucose-readings ;
+    odrl:hasPolicy ex:policy-h1 ;
+    te:provenance ex:dataProvenance-h1 , ex:policyProvenance-h1 ;
+    te:sign ex:signedEnvelope-h1 .
+
+ex:dataProvenance-h1 a te:DataProvenance ;
+    te:sender ex:glucoco-manufacturer ;                 # R3: disclosing party
+    dpv:hasDataSubject ex:alice ;
+    te:sign ex:signedDataProvenance-h1 .
+
+ex:policyProvenance-h1 a te:PolicyProvenance ;
+    te:recipient ex:alice ;
+    te:rightsHolder ex:alice ;
+    te:sign ex:signedPolicyProvenance-h1 .
+
+ex:policy-h1 a odrl:Agreement ;
+    odrl:uid ex:policy-h1 ;
+    dpv:hasApplicableLaw ex:DataAct-A4-1 ;              # R3: route (a), on request
+    odrl:permission [
+        odrl:assigner ex:glucoco-manufacturer ;
+        odrl:assignee ex:alice ;
+        odrl:action   odrl:use ;
+        odrl:target   ex:alice-glucose-readings ;
+        odrl:constraint [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
+                          odrl:rightOperand dpv:ServiceProvision ] ] .
+
+ex:DataAct-A3-1 a skos:Concept ; skos:broader ex:DataAct-RouteA ;
+    rdfs:label "Data Act Art. 3.1, direct access by design"@en .
+ex:DataAct-A4-1 a skos:Concept ; skos:broader ex:DataAct-RouteA ;
+    rdfs:label "Data Act Art. 4.1, access on request where direct access is not possible"@en .
+ex:DataAct-A5-1 a skos:Concept ; skos:broader ex:DataAct-RouteB ;
+    rdfs:label "Data Act Art. 5.1, making data available to a third party at the user's request"@en .
+```
+</div>
+
+**Primary use (H2).**
+Alice's GP reads the last 30 days of readings and her record copy from the vault to prepare a consultation,
+under GDPR Art. 6.1(e) with Art. 9.2(h).
+The envelope records which right of access produced the vault's copy of the record (R2)
+and the legal basis, purpose and minimised target of the read (R1).
+
+<div class="example" highlight="turtle" id="health-h2">
+Trust Envelope from Alice's vault to her GP (H2)
+```turtle
+ex:envelope-h2 a te:TrustEnvelope ;
+    dcterms:issued "2026-03-20T10:30:00Z"^^xsd:dateTime ;
+    dpv:hasData ex:alice-glucose-readings-30d , ex:alice-record-copy ;
+    odrl:hasPolicy ex:policy-h2 ;
+    te:provenance ex:dataProvenance-h2 , ex:policyProvenance-h2 ;
+    te:sign ex:signedEnvelope-h2 .
+
+ex:dataProvenance-h2 a te:DataProvenance ;
+    te:sender ex:vault-alice ;
+    dpv:hasDataSubject ex:alice ;
+    te-legal:rightsExercise ex:access-2026-03-11 ;      # R2
+    te:sign ex:signedDataProvenance-h2 .
+
+ex:access-2026-03-11 a dpv:RightExerciseActivity ;
+    dcterms:date "2026-03-11"^^xsd:date ;
+    dpv:hasRight eu-gdpr:A15 , eu-ehds:A3 .             # both rights exercised
+
+ex:policyProvenance-h2 a te:PolicyProvenance ;
+    te:recipient ex:gp-practice ;
+    te:rightsHolder ex:alice ;
+    te:sign ex:signedPolicyProvenance-h2 .
+
+ex:policy-h2 a odrl:Agreement ;
+    odrl:uid ex:policy-h2 ;
+    odrl:permission [
+        odrl:assigner ex:vault-alice ;
+        odrl:assignee ex:gp-practice ;
+        odrl:action   odrl:read ;
+        odrl:target   ex:alice-glucose-readings-30d ;   # R1: minimisation, last 30 days only
+        odrl:constraint [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:isAllOf ;
+                          odrl:rightOperand ( eu-gdpr:A6-1-e eu-gdpr:A9-2-h ) ] ,  # R1
+                        [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
+                          odrl:rightOperand ex:ProvisionOfCare ] ] .
+
+ex:ProvisionOfCare a dpv:Purpose ; skos:broader dpv:ServiceProvision ;
+    rdfs:comment "Provision of health care, GDPR Art. 9.2(h)."@en .
+```
+</div>
+
+Note: The legal bases in H2 suit a GP in a public health system. A private practice could rely on GDPR Art. 6.1(b) instead.
+
+**Secondary use (H3).**
+The vault releases part of Alice's data to a research institution on her explicit consent,
+under GDPR Art. 6.1(a) with Art. 9.2(a).
+This is the full envelope behind the trimmed example in [[#te-legal-example]].
+It answers R1, R2, R4, R5 and R6.
+
+<div class="example" highlight="turtle" id="health-h3">
+Trust Envelope from Alice's vault to a research institution (H3)
+```turtle
+ex:envelope-42 a te:TrustEnvelope ;
+    dcterms:issued "2026-04-02T09:00:00Z"^^xsd:dateTime ;
+    dpv:hasData ex:alice-research-data ;
+    odrl:hasPolicy ex:grant-88 ;
+    te:provenance ex:dataProvenance-42 , ex:policyProvenance-42 ;
+    te:sign ex:signedEnvelope-42 .
+
+ex:alice-glucose-readings odrl:partOf ex:alice-research-data .
+ex:alice-record-extract odrl:partOf ex:alice-research-data .
+
+ex:dataProvenance-42 a te:DataProvenance ;
+    te:sender ex:vault-alice ;
+    dpv:hasDataSubject ex:alice ;
+    te-legal:rightsExercise ex:access-2026-03-11 ;      # R2
+    te:sign ex:signedDataProvenance-42 .
+
+ex:access-2026-03-11 a dpv:RightExerciseActivity ;
+    dcterms:date "2026-03-11"^^xsd:date ;
+    dpv:hasRight eu-gdpr:A15 , eu-ehds:A3 ;
+    dpv:hasData ex:alice-record-extract .
+
+ex:policyProvenance-42 a te:PolicyProvenance ;
+    te:recipient ex:research-institution ;
+    te:rightsHolder ex:alice ;
+    te-legal:request ex:request-88 ;                    # R4
+    te:sign ex:signedPolicyProvenance-42 .
+
+ex:request-88 a sotw:EvaluationRequest ;               # R4: as asked
+    sotw:evaluatedParty ex:research-institution ;
+    sotw:evaluatedAction odrl:use ;
+    sotw:evaluatedTarget ex:alice-research-data ;
+    sotw:requestParameter [ a sotw:RequestParameter ;
+                            sotw:describesFeature odrl:purpose ;
+                            sotw:value dpv:ResearchAndDevelopment ] .
+
+ex:grant-88 a odrl:Agreement ;                         # R5: as granted
+    odrl:uid ex:grant-88 ;
+    odrl:permission [
+        odrl:assigner ex:vault-alice ;
+        odrl:assignee ex:research-institution ;
+        odrl:action   odrl:use ;
+        odrl:target   ex:alice-research-data ;
+        te-legal:stage te-legal:Evaluation ;            # R5
+        odrl:constraint [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:isAllOf ;
+                          odrl:rightOperand ( eu-gdpr:A6-1-a eu-gdpr:A9-2-a ) ] ,  # R1
+                        [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
+                          odrl:rightOperand ex:glycaemic-instability-algorithm ] ,
+                        [ odrl:leftOperand odrl:dateTime ; odrl:operator odrl:lteq ;
+                          odrl:rightOperand "2027-03-11"^^xsd:date ] ;
+        odrl:duty [ a odrl:Duty ; odrl:action odrl:inform ] ,                  # R6
+                  [ a odrl:Duty ; odrl:action te-legal:honourRetraction ] ] ;  # R6
+    odrl:prohibition [
+        odrl:assignee ex:research-institution ;
+        odrl:action   odrl:distribute ;
+        odrl:target   ex:alice-research-data ] .
+
+ex:glycaemic-instability-algorithm a dpv:Purpose ;
+    skos:broader dpv:ResearchAndDevelopment ;
+    rdfs:comment "Training, testing and evaluation of an algorithm flagging glycaemic instability, EHDS Art. 53.1(e)(ii)."@en .
+```
+</div>
+
+Note: Under the [[EHDS]], secondary use can also go through a health data access body. That route gives a vault no role, so it is out of scope here.
+
 
 Legal Considerations {#legal}
 =============================

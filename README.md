@@ -1,17 +1,47 @@
-# Trust Envelope instantiations — EHDS secondary use
+# Trust Envelope
 
-Companion material for *Trusted Data Exchanges Across Regulatory Boundaries: A
-Research Agenda for Personal Data Vault Interoperability*, 21st IFIP Summer
-School on Privacy and Identity Management, Leuven, 2026.
+## Specification
 
-`envelope-secondary-use.ttl` instantiates the envelope described in Section 5.3:
-a research institution receives glucose data from a personal data vault under a
-data permit issued by a Health Data Access Body (EHDS Art. 68).
+The specification is published at https://w3id.org/trustenvelope. Its source is [`spec.bs`](./spec.bs), written for [Bikeshed](https://github.com/speced/bikeshed/).
 
-The properties `te:request` and `te:stage` are proposed extensions to the Trust
-Envelope model, not existing terms. Vocabulary alignment is provisional pending
-review.
+## Ontology
+Ontology can be locally found [here](./trustenvelope.ttl) and is hosted at https://w3id.org/trustenvelope/ontology
 
-## Licence
+The legal extension (te-legal) is defined in [`te-legal.ttl`](./te-legal.ttl), under the namespace `https://w3id.org/trustenvelope/legal/eu#`.
 
-CC BY 4.0
+## Examples
+
+The examples support the submitted paper:
+* [Age Verification Use Case](./Age-verification.md)
+* [Cargo Monitoring Use Case](./Cargo-monitoring.md)
+
+
+## Building the spec
+
+The page at https://w3id.org/trustenvelope is served from `dist` on `main`, so commit the rebuilt `dist` together with every change to `spec.bs`:
+
+```shell
+bash pre.sh
+bikeshed --no-update spec spec.bs dist/index.html
+```
+
+This spec needs Bikeshed 5.1.1 with its data from March 2025. Newer versions fail on it, and `--no-update` stops 5.1.1 from replacing that data.
+
+<details>
+<summary>Installing Bikeshed 5.1.1</summary>
+
+```shell
+uv venv --python 3.12 ~/.venvs/bikeshed
+uv pip install --python ~/.venvs/bikeshed/bin/python "git+https://github.com/speced/bikeshed@b25686b9f"
+git clone --filter=blob:none --no-checkout https://github.com/speced/bikeshed-data /tmp/bikeshed-data
+git -C /tmp/bikeshed-data checkout caf0ea5
+SD=$(echo ~/.venvs/bikeshed/lib/python3*/site-packages/bikeshed/spec-data)
+find "$SD" -mindepth 1 -maxdepth 1 ! -name readonly -exec rm -rf {} +
+cp -r /tmp/bikeshed-data/data/. "$SD"/
+```
+</details>
+
+## TODOs:
+
+- [ ] publish on Zenodo to get a DOI
+  -  [ ] update ontology metadata 

@@ -1488,9 +1488,9 @@ Possible extra rowspan handling
 		}
 	}
 </style>
-  <meta content="Bikeshed version b25686b9f, updated Fri Mar 14 14:15:20 2025 -0700" name="generator">
+  <meta content="Bikeshed version 4b8aed3f7, updated Thu Mar 6 12:35:01 2025 -0800" name="generator">
   <link href="https://w3id.org/trustenvelope" rel="canonical">
-  <meta content="7cda20d5227705cad46716e922a8106f6c295c35" name="revision">
+  <meta content="6c2fe0c9df27582dc4ba6aefe27584f2f8b7a67f" name="revision">
   <meta content="dark light" name="color-scheme">
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -2139,7 +2139,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
   <div class="head">
    <p data-fill-with="logo"><a class="logo" href="https://knows.idlab.ugent.be/"> <img alt="KNoWS" height="48" src="logo.png"> </a></p>
    <h1 class="p-name no-ref" id="title">Trust Envelope specification</h1>
-   <h2 class="no-num no-toc no-ref heading settled" id="profile-and-date"><span class="content">Living Document, <time class="dt-updated" datetime="2025-10-14">14 October 2025</time></span></h2>
+   <h2 class="no-num no-toc no-ref heading settled" id="profile-and-date"><span class="content">Living Document, <time class="dt-updated" datetime="2026-12-16">16 December 2026</time></span></h2>
    <div data-fill-with="spec-metadata">
     <dl>
      <dt>This version:
@@ -2152,6 +2152,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
      <dd class="editor p-author h-card vcard"><a class="p-name fn u-email email" href="mailto:wout.slabbinck@ugent.be">Wout Slabbinck</a> (<a class="p-org org" href="http://idlab.ugent.be/">Ghent University - imec</a>)
      <dd class="editor p-author h-card vcard"><a class="p-name fn u-email email" href="mailto:beatriz.esteves@ugent.be">Beatriz Esteves</a> (<a class="p-org org" href="http://idlab.ugent.be/">Ghent University - imec</a>)
      <dd class="editor p-author h-card vcard"><a class="p-name fn u-email email" href="mailto:ruben.verborgh@ugent.be">Ruben Verborgh</a> (<a class="p-org org" href="http://idlab.ugent.be/">Ghent University - imec</a>)
+     <dd class="editor p-author h-card vcard"><a class="p-name fn u-email email" href="mailto:marlinudo.kisia@ugent.be">Marlin Kisia</a> (<a class="p-org org" href="http://idlab.ugent.be/">Ghent University - imec</a>)
      <dt>License:
      <dd><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC-BY-SA-4.0</a>
     </dl>
@@ -2197,13 +2198,36 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
        </ol>
      </ol>
     <li>
-     <a href="#materialization"><span class="secno">5</span> <span class="content">Materialization</span></a>
+     <a href="#te-legal"><span class="secno">5</span> <span class="content">Legal extension (te-legal)</span></a>
      <ol class="toc">
-      <li><a href="#age-restricted-goods"><span class="secno">5.1</span> <span class="content">Purchase of age-restricted goods</span></a>
-      <li><a href="#cargo-monitoring"><span class="secno">5.2</span> <span class="content">Cargo Monitoring</span></a>
+      <li><a href="#te-legal-purpose"><span class="secno">5.1</span> <span class="content">Purpose</span></a>
+      <li><a href="#te-legal-namespace"><span class="secno">5.2</span> <span class="content">Namespace</span></a>
+      <li><a href="#te-legal-requirements"><span class="secno">5.3</span> <span class="content">Requirements</span></a>
+      <li>
+       <a href="#te-legal-terms"><span class="secno">5.4</span> <span class="content">Terms</span></a>
+       <ol class="toc">
+        <li><a href="#te-legal-rightsExercise"><span class="secno">5.4.1</span> <span class="content">Rights exercise</span></a>
+        <li><a href="#te-legal-request"><span class="secno">5.4.2</span> <span class="content">Request</span></a>
+        <li><a href="#te-legal-stage"><span class="secno">5.4.3</span> <span class="content">Stage</span></a>
+        <li><a href="#te-legal-ProcessingStages"><span class="secno">5.4.4</span> <span class="content">Processing stages</span></a>
+        <li><a href="#te-legal-Training"><span class="secno">5.4.5</span> <span class="content">Training</span></a>
+        <li><a href="#te-legal-Testing"><span class="secno">5.4.6</span> <span class="content">Testing</span></a>
+        <li><a href="#te-legal-Evaluation"><span class="secno">5.4.7</span> <span class="content">Evaluation</span></a>
+        <li><a href="#te-legal-honourRetraction"><span class="secno">5.4.8</span> <span class="content">Honour retraction</span></a>
+       </ol>
+      <li><a href="#te-legal-existing-terms"><span class="secno">5.5</span> <span class="content">Requirements met by existing terms</span></a>
+      <li><a href="#te-legal-constraint"><span class="secno">5.6</span> <span class="content">Profile constraint</span></a>
+      <li><a href="#te-legal-example"><span class="secno">5.7</span> <span class="content">Example</span></a>
      </ol>
-    <li><a href="#legal"><span class="secno">6</span> <span class="content">Legal Considerations</span></a>
-    <li><a href="#orsd"><span class="secno">7</span> <span class="content">Ontology Requirement Specification Document</span></a>
+    <li>
+     <a href="#materialization"><span class="secno">6</span> <span class="content">Materialization</span></a>
+     <ol class="toc">
+      <li><a href="#age-restricted-goods"><span class="secno">6.1</span> <span class="content">Purchase of age-restricted goods</span></a>
+      <li><a href="#cargo-monitoring"><span class="secno">6.2</span> <span class="content">Cargo Monitoring</span></a>
+      <li><a href="#health-data"><span class="secno">6.3</span> <span class="content">Health data exchange across the GDPR, Data Act and EHDS</span></a>
+     </ol>
+    <li><a href="#legal"><span class="secno">7</span> <span class="content">Legal Considerations</span></a>
+    <li><a href="#orsd"><span class="secno">8</span> <span class="content">Ontology Requirement Specification Document</span></a>
     <li><a href="#conformance"><span class="secno"></span> <span class="content"> Conformance</span></a>
     <li>
      <a href="#index"><span class="secno"></span> <span class="content">Index</span></a>
@@ -2214,6 +2238,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
      <a href="#references"><span class="secno"></span> <span class="content">References</span></a>
      <ol class="toc">
       <li><a href="#normative"><span class="secno"></span> <span class="content">Normative References</span></a>
+      <li><a href="#informative"><span class="secno"></span> <span class="content">Informative References</span></a>
      </ol>
    </ol>
   </nav>
@@ -2240,13 +2265,22 @@ Let’s not replicate that! the digital world doesn’t have that constraint.
    <h3 class="heading settled" data-level="1.2" id="namespaces"><span class="secno">1.2. </span><span class="content">Namespaces</span><a class="self-link" href="#namespaces"></a></h3>
    <p>Commonly used namespace prefixes used in this specification:</p>
 <pre class="language-turtle highlight"><c- k>@prefix</c-> <c- nn>dcterms:</c-> <c- g>&lt;http://purl.org/dc/terms/></c-> <c- p>.</c->
-<c- k>@prefix</c-> <c- nn>dpv:</c->     <c- g>&lt;http://www.w3.org/ns/dpv#></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>dpv:</c->     <c- g>&lt;https://w3id.org/dpv#></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>dpv-odrl:</c-> <c- g>&lt;https://w3id.org/dpv/mappings/odrl#></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>eu-dga:</c->  <c- g>&lt;https://w3id.org/dpv/legal/eu/dga#></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>eu-ehds:</c-> <c- g>&lt;https://w3id.org/dpv/legal/eu/ehds#></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>eu-gdpr:</c-> <c- g>&lt;https://w3id.org/dpv/legal/eu/gdpr#></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>ex:</c->      <c- g>&lt;http://example.org/></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>odrl:</c->    <c- g>&lt;http://www.w3.org/ns/odrl/2/></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>rdf:</c->     <c- g>&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>rdfs:</c->    <c- g>&lt;http://www.w3.org/2000/01/rdf-schema#></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>sign:</c->    <c- g>&lt;https://example.org/signature#></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>skos:</c->    <c- g>&lt;http://www.w3.org/2004/02/skos/core#></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>sosa:</c->    <c- g>&lt;http://www.w3.org/ns/sosa/></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>sotw:</c->    <c- g>&lt;https://w3id.org/force/sotw#></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>ssn:</c->     <c- g>&lt;http://www.w3.org/ns/ssn/></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>te:</c->      <c- g>&lt;https://w3id.org/trustenvelope#></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>te-legal:</c-> <c- g>&lt;https://w3id.org/trustenvelope/legal/eu#></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>xsd:</c->     <c- g>&lt;http://www.w3.org/2001/XMLSchema#></c-> <c- p>.</c->
 </pre>
    <h2 class="heading settled" data-level="2" id="requirements"><span class="secno">2. </span><span class="content">Requirements</span><a class="self-link" href="#requirements"></a></h2>
@@ -2435,8 +2469,305 @@ as required by the <a href="https://lot.linkeddata.es">Linked Open Terms (LOT)</
       <th>Range
       <td><a href="http://www.w3.org/2001/XMLSchema#anyURI">xsd:anyURI</a>
    </table>
-   <h2 class="heading settled" data-level="5" id="materialization"><span class="secno">5. </span><span class="content">Materialization</span><a class="self-link" href="#materialization"></a></h2>
-   <h3 class="heading settled" data-level="5.1" id="age-restricted-goods"><span class="secno">5.1. </span><span class="content">Purchase of age-restricted goods</span><a class="self-link" href="#age-restricted-goods"></a></h3>
+   <h2 class="heading settled" data-level="5" id="te-legal"><span class="secno">5. </span><span class="content">Legal extension (te-legal)</span><a class="self-link" href="#te-legal"></a></h2>
+   <p><em>This section is non-normative. It is a proposal under review.</em></p>
+   <h3 class="heading settled" data-level="5.1" id="te-legal-purpose"><span class="secno">5.1. </span><span class="content">Purpose</span><a class="self-link" href="#te-legal-purpose"></a></h3>
+   <p>One exchange of personal data can fall under several EU instruments at once.
+A copy of a health record can reach a person’s vault through the right of access of the <a data-link-type="biblio" href="#biblio-gdpr" title="Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation)">[GDPR]</a> or of the <a data-link-type="biblio" href="#biblio-ehds" title="Regulation (EU) 2025/327 of the European Parliament and of the Council of 11 February 2025 on the European Health Data Space and amending Directive 2011/24/EU and Regulation (EU) 2024/2847">[EHDS]</a>,
+while readings from a connected device reach the same vault through the <a data-link-type="biblio" href="#biblio-data-act" title="Regulation (EU) 2023/2854 of the European Parliament and of the Council of 13 December 2023 on harmonised rules on fair access to and use of data and amending Regulation (EU) 2017/2394 and Directive (EU) 2020/1828 (Data Act)">[DATA-ACT]</a>.
+When the vault later releases that data, the envelope needs a few more terms
+to show which right of access was exercised, which request preceded a grant
+and which stage of processing a release serves.
+This section proposes those terms.
+Its requirements come from a study of health data exchanges across the three instruments <a data-link-type="biblio" href="#biblio-te-legal-2026" title="Trusted Data Exchanges Across Regulatory Boundaries: Extending Trust Envelopes for Health Data under the GDPR, Data Act and EHDS">[TE-LEGAL-2026]</a>.</p>
+   <figure id="te-legal-model">
+     <img height="422" src="./img/te-legal-model.svg" width="882"> 
+    <figcaption>The Trust Envelope model with the proposed te-legal additions in blue</figcaption>
+   </figure>
+   <p>Legal Basis and Purpose are blue because this extension requires them on every permission.
+Both reuse existing DPV and ODRL terms (<a href="#te-legal-existing-terms">§ 5.5 Requirements met by existing terms</a>, <a href="#te-legal-constraint">§ 5.6 Profile constraint</a>).</p>
+   <h3 class="heading settled" data-level="5.2" id="te-legal-namespace"><span class="secno">5.2. </span><span class="content">Namespace</span><a class="self-link" href="#te-legal-namespace"></a></h3>
+   <p>The extension uses the prefix <code>te-legal:</code> for the namespace <code>https://w3id.org/trustenvelope/legal/eu#</code>.
+The prefix is also listed in <a href="#namespaces">§ 1.2 Namespaces</a>.</p>
+   <p class="note" role="note"><span class="marker">Note:</span> The namespace does not resolve yet. A redirect under <code>https://w3id.org/trustenvelope/</code> is pending.</p>
+   <h3 class="heading settled" data-level="5.3" id="te-legal-requirements"><span class="secno">5.3. </span><span class="content">Requirements</span><a class="self-link" href="#te-legal-requirements"></a></h3>
+   <ul>
+    <li data-md>
+     <p><strong>R1.</strong> The GDPR Art. 6.1 basis and Art. 9.2 condition of an exchange, with its purpose and minimisation limits, can be checked independently of later processing.
+Existing terms meet it: see <a href="#te-legal-existing-terms">§ 5.5 Requirements met by existing terms</a>.</p>
+    <li data-md>
+     <p><strong>R2.</strong> The envelope shows which right of access produced the disclosed copy: GDPR Art. 15, EHDS Art. 3 or both.
+This needs an addition: <code>te-legal:rightsExercise</code>.</p>
+    <li data-md>
+     <p><strong>R3.</strong> The envelope shows who disclosed the data and by which Data Act route: Art. 3.1 or Art. 4.1 to the user, or Art. 5 to a third party.
+Existing terms meet it: <code>te:sender</code> and <code>dpv:hasApplicableLaw</code>.</p>
+    <li data-md>
+     <p><strong>R4.</strong> The envelope shows the request that opened a secondary use, with its stated purpose.
+This needs an addition: <code>te-legal:request</code>.</p>
+    <li data-md>
+     <p><strong>R5.</strong> The envelope shows the grant with the purpose granted, the data covered, the validity period and the processing stage, held apart from the requested purpose.
+ODRL covers purpose, target and validity. The stage needs an addition: <code>te-legal:stage</code> and its concepts.</p>
+    <li data-md>
+     <p><strong>R6.</strong> The duties attached to a grant can be checked while the grant is valid.
+ODRL duties meet it. This extension adds one action, <code>te-legal:honourRetraction</code>, for the duty that follows a withdrawal.</p>
+   </ul>
+   <h3 class="heading settled" data-level="5.4" id="te-legal-terms"><span class="secno">5.4. </span><span class="content">Terms</span><a class="self-link" href="#te-legal-terms"></a></h3>
+   <h4 class="heading settled" data-level="5.4.1" id="te-legal-rightsExercise"><span class="secno">5.4.1. </span><span class="content">Rights exercise</span><a class="self-link" href="#te-legal-rightsExercise"></a></h4>
+   <table class="def">
+    <tbody>
+     <tr>
+      <th>IRI
+      <td><a href="https://w3id.org/trustenvelope/legal/eu#rightsExercise">te-legal:rightsExercise</a>
+     <tr>
+      <th>Label
+      <td>Rights exercise
+     <tr>
+      <th>Type
+      <td><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property">rdf:Property</a>
+     <tr>
+      <th>Definition
+      <td>Links data provenance to the record of the data subject right whose exercise produced the disclosed copy of the data, such as the right of access of GDPR Art. 15 or EHDS Art. 3.
+     <tr>
+      <th>Domain
+      <td><a href="https://w3id.org/trustenvelope#DataProvenance">te:DataProvenance</a>
+     <tr>
+      <th>Range
+      <td><a href="https://w3id.org/dpv#RightExerciseActivity">dpv:RightExerciseActivity</a>
+     <tr>
+      <th>Note
+      <td>Meets R2. The record names the right with dpv:hasRight. It can be limited to part of the data with dpv:hasData.
+   </table>
+   <h4 class="heading settled" data-level="5.4.2" id="te-legal-request"><span class="secno">5.4.2. </span><span class="content">Request</span><a class="self-link" href="#te-legal-request"></a></h4>
+   <table class="def">
+    <tbody>
+     <tr>
+      <th>IRI
+      <td><a href="https://w3id.org/trustenvelope/legal/eu#request">te-legal:request</a>
+     <tr>
+      <th>Label
+      <td>Request
+     <tr>
+      <th>Type
+      <td><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property">rdf:Property</a>
+     <tr>
+      <th>Definition
+      <td>Links policy provenance to the request that preceded the policy the envelope carries.
+     <tr>
+      <th>Domain
+      <td><a href="https://w3id.org/trustenvelope#PolicyProvenance">te:PolicyProvenance</a>
+     <tr>
+      <th>Range
+      <td><a href="https://w3id.org/force/sotw#EvaluationRequest">sotw:EvaluationRequest</a>
+     <tr>
+      <th>Note
+      <td>Meets R4. The request keeps the purpose as asked, so a reader can compare it with the purpose as granted.
+   </table>
+   <h4 class="heading settled" data-level="5.4.3" id="te-legal-stage"><span class="secno">5.4.3. </span><span class="content">Stage</span><a class="self-link" href="#te-legal-stage"></a></h4>
+   <table class="def">
+    <tbody>
+     <tr>
+      <th>IRI
+      <td><a href="https://w3id.org/trustenvelope/legal/eu#stage">te-legal:stage</a>
+     <tr>
+      <th>Label
+      <td>Stage
+     <tr>
+      <th>Type
+      <td><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property">rdf:Property</a>
+     <tr>
+      <th>Definition
+      <td>The stage of processing that a permission allows.
+     <tr>
+      <th>Domain
+      <td><a href="http://www.w3.org/ns/odrl/2/Permission">odrl:Permission</a>
+     <tr>
+      <th>Range
+      <td><a href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>
+     <tr>
+      <th>Note
+      <td>Meets R5. Values come from the <a href="#te-legal-ProcessingStages">§ 5.4.4 Processing stages</a> scheme.
+   </table>
+   <h4 class="heading settled" data-level="5.4.4" id="te-legal-ProcessingStages"><span class="secno">5.4.4. </span><span class="content">Processing stages</span><a class="self-link" href="#te-legal-ProcessingStages"></a></h4>
+   <table class="def">
+    <tbody>
+     <tr>
+      <th>IRI
+      <td><a href="https://w3id.org/trustenvelope/legal/eu#ProcessingStages">te-legal:ProcessingStages</a>
+     <tr>
+      <th>Label
+      <td>Processing stages
+     <tr>
+      <th>Type
+      <td><a href="http://www.w3.org/2004/02/skos/core#ConceptScheme">skos:ConceptScheme</a>
+     <tr>
+      <th>Definition
+      <td>The stages of processing that EHDS Art. 53.1(e)(ii) names together for algorithms: training, testing and evaluation.
+     <tr>
+      <th>Note
+      <td>Proposed name and definition, for the editors to review.
+   </table>
+   <h4 class="heading settled" data-level="5.4.5" id="te-legal-Training"><span class="secno">5.4.5. </span><span class="content">Training</span><a class="self-link" href="#te-legal-Training"></a></h4>
+   <table class="def">
+    <tbody>
+     <tr>
+      <th>IRI
+      <td><a href="https://w3id.org/trustenvelope/legal/eu#Training">te-legal:Training</a>
+     <tr>
+      <th>Label
+      <td>Training
+     <tr>
+      <th>Type
+      <td><a href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>
+     <tr>
+      <th>Definition
+      <td>The stage in which data is used to fit an algorithm or model.
+     <tr>
+      <th>In scheme
+      <td><a href="https://w3id.org/trustenvelope/legal/eu#ProcessingStages">te-legal:ProcessingStages</a>
+     <tr>
+      <th>Note
+      <td>Proposed name and definition, for the editors to review.
+   </table>
+   <h4 class="heading settled" data-level="5.4.6" id="te-legal-Testing"><span class="secno">5.4.6. </span><span class="content">Testing</span><a class="self-link" href="#te-legal-Testing"></a></h4>
+   <table class="def">
+    <tbody>
+     <tr>
+      <th>IRI
+      <td><a href="https://w3id.org/trustenvelope/legal/eu#Testing">te-legal:Testing</a>
+     <tr>
+      <th>Label
+      <td>Testing
+     <tr>
+      <th>Type
+      <td><a href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>
+     <tr>
+      <th>Definition
+      <td>The stage in which data is used to check an algorithm or model during its development.
+     <tr>
+      <th>In scheme
+      <td><a href="https://w3id.org/trustenvelope/legal/eu#ProcessingStages">te-legal:ProcessingStages</a>
+     <tr>
+      <th>Note
+      <td>Proposed name and definition, for the editors to review.
+   </table>
+   <h4 class="heading settled" data-level="5.4.7" id="te-legal-Evaluation"><span class="secno">5.4.7. </span><span class="content">Evaluation</span><a class="self-link" href="#te-legal-Evaluation"></a></h4>
+   <table class="def">
+    <tbody>
+     <tr>
+      <th>IRI
+      <td><a href="https://w3id.org/trustenvelope/legal/eu#Evaluation">te-legal:Evaluation</a>
+     <tr>
+      <th>Label
+      <td>Evaluation
+     <tr>
+      <th>Type
+      <td><a href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>
+     <tr>
+      <th>Definition
+      <td>The stage in which data is used to assess a developed algorithm or model.
+     <tr>
+      <th>In scheme
+      <td><a href="https://w3id.org/trustenvelope/legal/eu#ProcessingStages">te-legal:ProcessingStages</a>
+     <tr>
+      <th>Note
+      <td>Proposed name and definition, for the editors to review.
+   </table>
+   <h4 class="heading settled" data-level="5.4.8" id="te-legal-honourRetraction"><span class="secno">5.4.8. </span><span class="content">Honour retraction</span><a class="self-link" href="#te-legal-honourRetraction"></a></h4>
+   <table class="def">
+    <tbody>
+     <tr>
+      <th>IRI
+      <td><a href="https://w3id.org/trustenvelope/legal/eu#honourRetraction">te-legal:honourRetraction</a>
+     <tr>
+      <th>Label
+      <td>Honour retraction
+     <tr>
+      <th>Type
+      <td><a href="http://www.w3.org/ns/odrl/2/Action">odrl:Action</a>
+     <tr>
+      <th>Definition
+      <td>Once the data subject withdraws a grant, the recipient stops the processing that the grant allowed. Withdrawal of consent under GDPR Art. 7.3 is one case.
+     <tr>
+      <th>Note
+      <td>Meets R6. Used as the action of an odrl:Duty.
+   </table>
+   <h3 class="heading settled" data-level="5.5" id="te-legal-existing-terms"><span class="secno">5.5. </span><span class="content">Requirements met by existing terms</span><a class="self-link" href="#te-legal-existing-terms"></a></h3>
+   <p><strong>Legal basis (R1).</strong> One ODRL constraint records the legal basis.
+Its left operand is <code>dpv-odrl:LegalBasis</code> and its operator is <code>odrl:isAllOf</code>.
+Its right operand is a list that holds the Art. 6.1 basis and the Art. 9.2 condition, so both must apply.
+The left operand comes from a published mapping between DPV and ODRL <a data-link-type="biblio" href="#biblio-dpv-odrl-2026" title="Bridging DPV and ODRL for Legally-Oriented Usage Control in Data Spaces">[DPV-ODRL-2026]</a>.</p>
+   <div class="example" id="te-legal-legal-basis">
+    <a class="self-link" href="#te-legal-legal-basis"></a> 
+<pre class="language-turtle highlight"><c- nn>ex</c-><c- p>:</c-><c- f>grant-88</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>permission</c-> <c- p>[</c->
+    <c- nn>odrl</c-><c- p>:</c-><c- f>constraint</c-> <c- p>[</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>leftOperand</c->  <c- nn>dpv-odrl</c-><c- p>:</c-><c- f>LegalBasis</c-> <c- p>;</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>operator</c->     <c- nn>odrl</c-><c- p>:</c-><c- f>isAllOf</c-> <c- p>;</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>rightOperand</c-> <c- p>(</c-> <c- nn>eu-gdpr</c-><c- p>:</c-><c- f>A6-1-a</c-> <c- nn>eu-gdpr</c-><c- p>:</c-><c- f>A9-2-a</c-> <c- p>)</c-> <c- p>]</c-> <c- p>]</c-> <c- p>.</c->
+</pre>
+   </div>
+   <p><strong>Data Act route (R3).</strong> The policy names the provision it relies on with <code>dpv:hasApplicableLaw</code>.
+The disclosing party is the existing <code>te:sender</code> of the data provenance.</p>
+   <div class="example" id="te-legal-data-act-route">
+    <a class="self-link" href="#te-legal-data-act-route"></a> 
+<pre class="language-turtle highlight"><c- nn>ex</c-><c- p>:</c-><c- f>policy-h1</c-> <c- nn>dpv</c-><c- p>:</c-><c- f>hasApplicableLaw</c-> <c- nn>ex</c-><c- p>:</c-><c- f>DataAct-A4-1</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>DataAct-A4-1</c-> <c- b>a</c-> <c- nn>skos</c-><c- p>:</c-><c- f>Concept</c-> <c- p>;</c->
+    <c- nn>skos</c-><c- p>:</c-><c- f>broader</c-> <c- nn>ex</c-><c- p>:</c-><c- f>DataAct-RouteA</c-> <c- p>;</c->
+    <c- nn>rdfs</c-><c- p>:</c-><c- f>label</c-> <c- s>"Data Act Art. 4.1, access on request where direct access is not possible"</c-><c- o>@</c->en <c- p>.</c->
+</pre>
+   </div>
+   <h3 class="heading settled" data-level="5.6" id="te-legal-constraint"><span class="secno">5.6. </span><span class="content">Profile constraint</span><a class="self-link" href="#te-legal-constraint"></a></h3>
+   <p>In an envelope that uses this extension, each <code>odrl:Permission</code> of the envelope’s policy has an <code>odrl:purpose</code> constraint
+whose right operand is a purpose from the Data Privacy Vocabulary <a data-link-type="biblio" href="#biblio-dpv" title="Data Privacy Vocabulary (DPV)">[DPV]</a>: <code>dpv:Purpose</code> or a narrower concept.
+This supports R1, R5 and R6.
+It is a constraint of this extension’s profile.
+The core model stays as it is. Envelopes that do not use <code>te-legal</code> are not bound by it.</p>
+   <h3 class="heading settled" data-level="5.7" id="te-legal-example"><span class="secno">5.7. </span><span class="content">Example</span><a class="self-link" href="#te-legal-example"></a></h3>
+   <p>A person’s vault releases part of its data to a research institution,
+on the person’s explicit consent under GDPR Art. 6.1(a) with Art. 9.2(a).
+The released data has two parts.
+The glucose readings came into the vault through the Data Act.
+The record extract comes from the copy the person obtained under GDPR Art. 15 and EHDS Art. 3,
+so the rights-exercise record covers only the extract.</p>
+   <div class="example" id="te-legal-h3">
+    <a class="self-link" href="#te-legal-h3"></a> 
+<pre class="language-turtle highlight"><c- nn>ex</c-><c- p>:</c-><c- f>envelope-42</c-> <c- b>a</c-> <c- nn>te</c-><c- p>:</c-><c- f>TrustEnvelope</c-> <c- p>;</c-> <c- nn>dpv</c-><c- p>:</c-><c- f>hasData</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice-research-data</c-> <c- p>;</c->
+  <c- nn>odrl</c-><c- p>:</c-><c- f>hasPolicy</c-> <c- nn>ex</c-><c- p>:</c-><c- f>grant-88</c-> <c- p>;</c-> <c- nn>te</c-><c- p>:</c-><c- f>provenance</c-> <c- nn>ex</c-><c- p>:</c-><c- f>dataProvenance-42</c-> <c- p>,</c-> <c- nn>ex</c-><c- p>:</c-><c- f>policyProvenance-42</c-> <c- p>.</c->
+<c- nn>ex</c-><c- p>:</c-><c- f>alice-glucose-readings</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>partOf</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice-research-data</c-> <c- p>.</c->     <c- c># in through the Data Act</c->
+<c- nn>ex</c-><c- p>:</c-><c- f>alice-record-extract</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>partOf</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice-research-data</c-> <c- p>.</c->       <c- c># part of the GP's record</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>dataProvenance-42</c-> <c- b>a</c-> <c- nn>te</c-><c- p>:</c-><c- f>DataProvenance</c-> <c- p>;</c-> <c- nn>te</c-><c- p>:</c-><c- f>sender</c-> <c- nn>ex</c-><c- p>:</c-><c- f>vault-alice</c-> <c- p>;</c->
+  <c- nn>dpv</c-><c- p>:</c-><c- f>hasDataSubject</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice</c-> <c- p>;</c-> <c- nn>te-legal</c-><c- p>:</c-><c- f>rightsExercise</c-> <c- nn>ex</c-><c- p>:</c-><c- f>access-2026-03-11</c-> <c- p>.</c->     <c- c># R2</c->
+<c- nn>ex</c-><c- p>:</c-><c- f>access-2026-03-11</c-> <c- b>a</c-> <c- nn>dpv</c-><c- p>:</c-><c- f>RightExerciseActivity</c-> <c- p>;</c-> <c- nn>dpv</c-><c- p>:</c-><c- f>hasRight</c-> <c- nn>eu-gdpr</c-><c- p>:</c-><c- f>A15</c-> <c- p>,</c-> <c- nn>eu-ehds</c-><c- p>:</c-><c- f>A3</c-> <c- p>;</c->
+  <c- nn>dpv</c-><c- p>:</c-><c- f>hasData</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice-record-extract</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>policyProvenance-42</c-> <c- b>a</c-> <c- nn>te</c-><c- p>:</c-><c- f>PolicyProvenance</c-> <c- p>;</c-> <c- nn>te</c-><c- p>:</c-><c- f>recipient</c-> <c- nn>ex</c-><c- p>:</c-><c- f>research-institution</c-> <c- p>;</c->
+  <c- nn>te-legal</c-><c- p>:</c-><c- f>request</c-> <c- nn>ex</c-><c- p>:</c-><c- f>request-88</c-> <c- p>.</c->                                  <c- c># R4</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>request-88</c-> <c- b>a</c-> <c- nn>sotw</c-><c- p>:</c-><c- f>EvaluationRequest</c-> <c- p>;</c->             <c- c># as asked</c->
+  <c- nn>sotw</c-><c- p>:</c-><c- f>evaluatedParty</c-> <c- nn>ex</c-><c- p>:</c-><c- f>research-institution</c-> <c- p>;</c-> <c- nn>sotw</c-><c- p>:</c-><c- f>evaluatedAction</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>use</c-> <c- p>;</c->
+  <c- nn>sotw</c-><c- p>:</c-><c- f>evaluatedTarget</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice-research-data</c-> <c- p>;</c->
+  <c- nn>sotw</c-><c- p>:</c-><c- f>requestParameter</c-> <c- p>[</c-> <c- b>a</c-> <c- nn>sotw</c-><c- p>:</c-><c- f>RequestParameter</c-> <c- p>;</c-> <c- nn>sotw</c-><c- p>:</c-><c- f>describesFeature</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>purpose</c-> <c- p>;</c->
+                          <c- nn>sotw</c-><c- p>:</c-><c- f>value</c-> <c- nn>dpv</c-><c- p>:</c-><c- f>ResearchAndDevelopment</c-> <c- p>]</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>grant-88</c-> <c- b>a</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>Agreement</c-> <c- p>;</c->                                      <c- c># as granted</c->
+  <c- nn>odrl</c-><c- p>:</c-><c- f>permission</c-> <c- p>[</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>assigner</c-> <c- nn>ex</c-><c- p>:</c-><c- f>vault-alice</c-> <c- p>;</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>assignee</c-> <c- nn>ex</c-><c- p>:</c-><c- f>research-institution</c-> <c- p>;</c->
+    <c- nn>odrl</c-><c- p>:</c-><c- f>action</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>use</c-> <c- p>;</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>target</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice-research-data</c-> <c- p>;</c->
+    <c- nn>te-legal</c-><c- p>:</c-><c- f>stage</c-> <c- nn>te-legal</c-><c- p>:</c-><c- f>Evaluation</c-> <c- p>;</c->                            <c- c># R5</c->
+    <c- nn>odrl</c-><c- p>:</c-><c- f>constraint</c-> <c- p>[</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>leftOperand</c-> <c- nn>dpv-odrl</c-><c- p>:</c-><c- f>LegalBasis</c-> <c- p>;</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>operator</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>isAllOf</c-> <c- p>;</c->
+                      <c- nn>odrl</c-><c- p>:</c-><c- f>rightOperand</c-> <c- p>(</c-> <c- nn>eu-gdpr</c-><c- p>:</c-><c- f>A6-1-a</c-> <c- nn>eu-gdpr</c-><c- p>:</c-><c- f>A9-2-a</c-> <c- p>)</c-> <c- p>]</c-> <c- p>,</c->      <c- c># R1</c->
+                    <c- p>[</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>leftOperand</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>purpose</c-> <c- p>;</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>operator</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>eq</c-> <c- p>;</c->
+                      <c- nn>odrl</c-><c- p>:</c-><c- f>rightOperand</c-> <c- nn>ex</c-><c- p>:</c-><c- f>glycaemic-instability-algorithm</c-> <c- p>]</c-> <c- p>,</c->
+                    <c- p>[</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>leftOperand</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>dateTime</c-> <c- p>;</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>operator</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>lteq</c-> <c- p>;</c->
+                      <c- nn>odrl</c-><c- p>:</c-><c- f>rightOperand</c-> <c- s>"2027-03-11"</c-><c- p>^^</c-><c- nn>xsd</c-><c- p>:</c-><c- f>date</c-> <c- p>]</c-> <c- p>;</c->
+    <c- nn>odrl</c-><c- p>:</c-><c- f>duty</c-> <c- p>[</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>action</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>inform</c-> <c- p>]</c-> <c- p>,</c->
+              <c- p>[</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>action</c-> <c- nn>te-legal</c-><c- p>:</c-><c- f>honourRetraction</c-> <c- p>]</c-> <c- p>]</c-> <c- p>;</c->         <c- c># R6</c->
+  <c- nn>odrl</c-><c- p>:</c-><c- f>prohibition</c-> <c- p>[</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>assignee</c-> <c- nn>ex</c-><c- p>:</c-><c- f>research-institution</c-> <c- p>;</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>action</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>distribute</c-> <c- p>;</c->
+    <c- nn>odrl</c-><c- p>:</c-><c- f>target</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice-research-data</c-> <c- p>]</c-> <c- p>.</c->
+</pre>
+   </div>
+   <h2 class="heading settled" data-level="6" id="materialization"><span class="secno">6. </span><span class="content">Materialization</span><a class="self-link" href="#materialization"></a></h2>
+   <h3 class="heading settled" data-level="6.1" id="age-restricted-goods"><span class="secno">6.1. </span><span class="content">Purchase of age-restricted goods</span><a class="self-link" href="#age-restricted-goods"></a></h3>
     Alice wants to have alcoholic beverages delivered to her house in Belgium, 
 where the legal age to buy alcoholic beverages is 18. 
 She goes online to Alcoholic Beverages Corporations (ABC) and attempts to buy beer. 
@@ -2558,7 +2889,7 @@ The proof is a Verifiable Credential issued by the government of her country.
 </pre>
    </div>
    <p class="note" role="note"><span class="marker">Note:</span> The signatures <a href="#signatures-1">above</a> its structure is influenced by <a href="https://knowledgeonwebscale.github.io/rdf-context-associations/">RDF context associations</a>. Though currently, proper selection trough asserting a set of triples is not performed properly.</p>
-   <h3 class="heading settled" data-level="5.2" id="cargo-monitoring"><span class="secno">5.2. </span><span class="content">Cargo Monitoring</span><a class="self-link" href="#cargo-monitoring"></a></h3>
+   <h3 class="heading settled" data-level="6.2" id="cargo-monitoring"><span class="secno">6.2. </span><span class="content">Cargo Monitoring</span><a class="self-link" href="#cargo-monitoring"></a></h3>
    <p>In logistics, real-time cargo tracking is essential for optimizing planning and estimating time of arrival.
 In this use case, we have Beverage Company (BC) that contracts Boxport to transport goods via inland waterways. 
 At all times BC wants the location of the cargo in real-time to estimate the delivery time.
@@ -2725,7 +3056,166 @@ This has been transformed from <code class="highlight"><c- nn>ex</c-><c- p>:</c-
 </pre>
    </div>
    <p class="note" role="note"><span class="marker">Note:</span> The signatures <a href="#signatures-2">above</a> its structure is influenced by <a href="https://knowledgeonwebscale.github.io/rdf-context-associations/">RDF context associations</a>. Though currently, proper selection trough asserting a set of triples is not performed properly.</p>
-   <h2 class="heading settled" data-level="6" id="legal"><span class="secno">6. </span><span class="content">Legal Considerations</span><a class="self-link" href="#legal"></a></h2>
+   <h3 class="heading settled" data-level="6.3" id="health-data"><span class="secno">6.3. </span><span class="content">Health data exchange across the GDPR, Data Act and EHDS</span><a class="self-link" href="#health-data"></a></h3>
+   <p><em>This example is non-normative. It uses the proposed terms of <a href="#te-legal">§ 5 Legal extension (te-legal)</a>.</em></p>
+   <p>Alice wears a glucose sensor and keeps her health data in a personal data vault that she runs.
+Her data passes through three hand-offs, each under a different instrument.
+Each envelope answers the requirements of <a href="#te-legal-requirements">§ 5.3 Requirements</a> that apply to its hand-off.
+Signatures are left out. They follow the pattern of <a href="#age-restricted-goods">§ 6.1 Purchase of age-restricted goods</a>.</p>
+   <p><strong>Ingestion (H1).</strong> The sensor’s manufacturer, as Data Act data holder, makes Alice’s readings available to her on request under Data Act Art. 4.1.
+The envelope names the manufacturer as sender and the route with <code>dpv:hasApplicableLaw</code> (R3).</p>
+   <div class="example" id="health-h1">
+    <a class="self-link" href="#health-h1"></a> Trust Envelope from the manufacturer to Alice’s vault (H1) 
+<pre class="language-turtle highlight"><c- nn>ex</c-><c- p>:</c-><c- f>envelope-h1</c-> <c- b>a</c-> <c- nn>te</c-><c- p>:</c-><c- f>TrustEnvelope</c-> <c- p>;</c->
+    <c- nn>dcterms</c-><c- p>:</c-><c- f>issued</c-> <c- s>"2026-03-01T08:00:00Z"</c-><c- p>^^</c-><c- nn>xsd</c-><c- p>:</c-><c- f>dateTime</c-> <c- p>;</c->
+    <c- nn>dpv</c-><c- p>:</c-><c- f>hasData</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice-glucose-readings</c-> <c- p>;</c->
+    <c- nn>odrl</c-><c- p>:</c-><c- f>hasPolicy</c-> <c- nn>ex</c-><c- p>:</c-><c- f>policy-h1</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>provenance</c-> <c- nn>ex</c-><c- p>:</c-><c- f>dataProvenance-h1</c-> <c- p>,</c-> <c- nn>ex</c-><c- p>:</c-><c- f>policyProvenance-h1</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>sign</c-> <c- nn>ex</c-><c- p>:</c-><c- f>signedEnvelope-h1</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>dataProvenance-h1</c-> <c- b>a</c-> <c- nn>te</c-><c- p>:</c-><c- f>DataProvenance</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>sender</c-> <c- nn>ex</c-><c- p>:</c-><c- f>glucoco-manufacturer</c-> <c- p>;</c->                 <c- c># R3: disclosing party</c->
+    <c- nn>dpv</c-><c- p>:</c-><c- f>hasDataSubject</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>sign</c-> <c- nn>ex</c-><c- p>:</c-><c- f>signedDataProvenance-h1</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>policyProvenance-h1</c-> <c- b>a</c-> <c- nn>te</c-><c- p>:</c-><c- f>PolicyProvenance</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>recipient</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>rightsHolder</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>sign</c-> <c- nn>ex</c-><c- p>:</c-><c- f>signedPolicyProvenance-h1</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>policy-h1</c-> <c- b>a</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>Agreement</c-> <c- p>;</c->
+    <c- nn>odrl</c-><c- p>:</c-><c- f>uid</c-> <c- nn>ex</c-><c- p>:</c-><c- f>policy-h1</c-> <c- p>;</c->
+    <c- nn>dpv</c-><c- p>:</c-><c- f>hasApplicableLaw</c-> <c- nn>ex</c-><c- p>:</c-><c- f>DataAct-A4-1</c-> <c- p>;</c->              <c- c># R3: route (a), on request</c->
+    <c- nn>odrl</c-><c- p>:</c-><c- f>permission</c-> <c- p>[</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>assigner</c-> <c- nn>ex</c-><c- p>:</c-><c- f>glucoco-manufacturer</c-> <c- p>;</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>assignee</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice</c-> <c- p>;</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>action</c->   <c- nn>odrl</c-><c- p>:</c-><c- f>use</c-> <c- p>;</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>target</c->   <c- nn>ex</c-><c- p>:</c-><c- f>alice-glucose-readings</c-> <c- p>;</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>constraint</c-> <c- p>[</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>leftOperand</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>purpose</c-> <c- p>;</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>operator</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>eq</c-> <c- p>;</c->
+                          <c- nn>odrl</c-><c- p>:</c-><c- f>rightOperand</c-> <c- nn>dpv</c-><c- p>:</c-><c- f>ServiceProvision</c-> <c- p>]</c-> <c- p>]</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>DataAct-A3-1</c-> <c- b>a</c-> <c- nn>skos</c-><c- p>:</c-><c- f>Concept</c-> <c- p>;</c-> <c- nn>skos</c-><c- p>:</c-><c- f>broader</c-> <c- nn>ex</c-><c- p>:</c-><c- f>DataAct-RouteA</c-> <c- p>;</c->
+    <c- nn>rdfs</c-><c- p>:</c-><c- f>label</c-> <c- s>"Data Act Art. 3.1, direct access by design"</c-><c- o>@</c->en <c- p>.</c->
+<c- nn>ex</c-><c- p>:</c-><c- f>DataAct-A4-1</c-> <c- b>a</c-> <c- nn>skos</c-><c- p>:</c-><c- f>Concept</c-> <c- p>;</c-> <c- nn>skos</c-><c- p>:</c-><c- f>broader</c-> <c- nn>ex</c-><c- p>:</c-><c- f>DataAct-RouteA</c-> <c- p>;</c->
+    <c- nn>rdfs</c-><c- p>:</c-><c- f>label</c-> <c- s>"Data Act Art. 4.1, access on request where direct access is not possible"</c-><c- o>@</c->en <c- p>.</c->
+<c- nn>ex</c-><c- p>:</c-><c- f>DataAct-A5-1</c-> <c- b>a</c-> <c- nn>skos</c-><c- p>:</c-><c- f>Concept</c-> <c- p>;</c-> <c- nn>skos</c-><c- p>:</c-><c- f>broader</c-> <c- nn>ex</c-><c- p>:</c-><c- f>DataAct-RouteB</c-> <c- p>;</c->
+    <c- nn>rdfs</c-><c- p>:</c-><c- f>label</c-> <c- s>"Data Act Art. 5.1, making data available to a third party at the user's request"</c-><c- o>@</c->en <c- p>.</c->
+</pre>
+   </div>
+   <p><strong>Primary use (H2).</strong> Alice’s GP reads the last 30 days of readings and her record copy from the vault to prepare a consultation,
+under GDPR Art. 6.1(e) with Art. 9.2(h).
+The envelope records which right of access produced the vault’s copy of the record (R2)
+and the legal basis, purpose and minimised target of the read (R1).</p>
+   <div class="example" id="health-h2">
+    <a class="self-link" href="#health-h2"></a> Trust Envelope from Alice’s vault to her GP (H2) 
+<pre class="language-turtle highlight"><c- nn>ex</c-><c- p>:</c-><c- f>envelope-h2</c-> <c- b>a</c-> <c- nn>te</c-><c- p>:</c-><c- f>TrustEnvelope</c-> <c- p>;</c->
+    <c- nn>dcterms</c-><c- p>:</c-><c- f>issued</c-> <c- s>"2026-03-20T10:30:00Z"</c-><c- p>^^</c-><c- nn>xsd</c-><c- p>:</c-><c- f>dateTime</c-> <c- p>;</c->
+    <c- nn>dpv</c-><c- p>:</c-><c- f>hasData</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice-glucose-readings-30d</c-> <c- p>,</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice-record-copy</c-> <c- p>;</c->
+    <c- nn>odrl</c-><c- p>:</c-><c- f>hasPolicy</c-> <c- nn>ex</c-><c- p>:</c-><c- f>policy-h2</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>provenance</c-> <c- nn>ex</c-><c- p>:</c-><c- f>dataProvenance-h2</c-> <c- p>,</c-> <c- nn>ex</c-><c- p>:</c-><c- f>policyProvenance-h2</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>sign</c-> <c- nn>ex</c-><c- p>:</c-><c- f>signedEnvelope-h2</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>dataProvenance-h2</c-> <c- b>a</c-> <c- nn>te</c-><c- p>:</c-><c- f>DataProvenance</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>sender</c-> <c- nn>ex</c-><c- p>:</c-><c- f>vault-alice</c-> <c- p>;</c->
+    <c- nn>dpv</c-><c- p>:</c-><c- f>hasDataSubject</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice</c-> <c- p>;</c->
+    <c- nn>te-legal</c-><c- p>:</c-><c- f>rightsExercise</c-> <c- nn>ex</c-><c- p>:</c-><c- f>access-2026-03-11</c-> <c- p>;</c->      <c- c># R2</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>sign</c-> <c- nn>ex</c-><c- p>:</c-><c- f>signedDataProvenance-h2</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>access-2026-03-11</c-> <c- b>a</c-> <c- nn>dpv</c-><c- p>:</c-><c- f>RightExerciseActivity</c-> <c- p>;</c->
+    <c- nn>dcterms</c-><c- p>:</c-><c- f>date</c-> <c- s>"2026-03-11"</c-><c- p>^^</c-><c- nn>xsd</c-><c- p>:</c-><c- f>date</c-> <c- p>;</c->
+    <c- nn>dpv</c-><c- p>:</c-><c- f>hasRight</c-> <c- nn>eu-gdpr</c-><c- p>:</c-><c- f>A15</c-> <c- p>,</c-> <c- nn>eu-ehds</c-><c- p>:</c-><c- f>A3</c-> <c- p>.</c->             <c- c># both rights exercised</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>policyProvenance-h2</c-> <c- b>a</c-> <c- nn>te</c-><c- p>:</c-><c- f>PolicyProvenance</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>recipient</c-> <c- nn>ex</c-><c- p>:</c-><c- f>gp-practice</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>rightsHolder</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>sign</c-> <c- nn>ex</c-><c- p>:</c-><c- f>signedPolicyProvenance-h2</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>policy-h2</c-> <c- b>a</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>Agreement</c-> <c- p>;</c->
+    <c- nn>odrl</c-><c- p>:</c-><c- f>uid</c-> <c- nn>ex</c-><c- p>:</c-><c- f>policy-h2</c-> <c- p>;</c->
+    <c- nn>odrl</c-><c- p>:</c-><c- f>permission</c-> <c- p>[</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>assigner</c-> <c- nn>ex</c-><c- p>:</c-><c- f>vault-alice</c-> <c- p>;</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>assignee</c-> <c- nn>ex</c-><c- p>:</c-><c- f>gp-practice</c-> <c- p>;</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>action</c->   <c- nn>odrl</c-><c- p>:</c-><c- f>read</c-> <c- p>;</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>target</c->   <c- nn>ex</c-><c- p>:</c-><c- f>alice-glucose-readings-30d</c-> <c- p>;</c->   <c- c># R1: minimisation, last 30 days only</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>constraint</c-> <c- p>[</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>leftOperand</c-> <c- nn>dpv-odrl</c-><c- p>:</c-><c- f>LegalBasis</c-> <c- p>;</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>operator</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>isAllOf</c-> <c- p>;</c->
+                          <c- nn>odrl</c-><c- p>:</c-><c- f>rightOperand</c-> <c- p>(</c-> <c- nn>eu-gdpr</c-><c- p>:</c-><c- f>A6-1-e</c-> <c- nn>eu-gdpr</c-><c- p>:</c-><c- f>A9-2-h</c-> <c- p>)</c-> <c- p>]</c-> <c- p>,</c->  <c- c># R1</c->
+                        <c- p>[</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>leftOperand</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>purpose</c-> <c- p>;</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>operator</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>eq</c-> <c- p>;</c->
+                          <c- nn>odrl</c-><c- p>:</c-><c- f>rightOperand</c-> <c- nn>ex</c-><c- p>:</c-><c- f>ProvisionOfCare</c-> <c- p>]</c-> <c- p>]</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>ProvisionOfCare</c-> <c- b>a</c-> <c- nn>dpv</c-><c- p>:</c-><c- f>Purpose</c-> <c- p>;</c-> <c- nn>skos</c-><c- p>:</c-><c- f>broader</c-> <c- nn>dpv</c-><c- p>:</c-><c- f>ServiceProvision</c-> <c- p>;</c->
+    <c- nn>rdfs</c-><c- p>:</c-><c- f>comment</c-> <c- s>"Provision of health care, GDPR Art. 9.2(h)."</c-><c- o>@</c->en <c- p>.</c->
+</pre>
+   </div>
+   <p class="note" role="note"><span class="marker">Note:</span> The legal bases in H2 suit a GP in a public health system. A private practice could rely on GDPR Art. 6.1(b) instead.</p>
+   <p><strong>Secondary use (H3).</strong> The vault releases part of Alice’s data to a research institution on her explicit consent,
+under GDPR Art. 6.1(a) with Art. 9.2(a).
+This is the full envelope behind the trimmed example in <a href="#te-legal-example">§ 5.7 Example</a>.
+It answers R1, R2, R4, R5 and R6.</p>
+   <div class="example" id="health-h3">
+    <a class="self-link" href="#health-h3"></a> Trust Envelope from Alice’s vault to a research institution (H3) 
+<pre class="language-turtle highlight"><c- nn>ex</c-><c- p>:</c-><c- f>envelope-42</c-> <c- b>a</c-> <c- nn>te</c-><c- p>:</c-><c- f>TrustEnvelope</c-> <c- p>;</c->
+    <c- nn>dcterms</c-><c- p>:</c-><c- f>issued</c-> <c- s>"2026-04-02T09:00:00Z"</c-><c- p>^^</c-><c- nn>xsd</c-><c- p>:</c-><c- f>dateTime</c-> <c- p>;</c->
+    <c- nn>dpv</c-><c- p>:</c-><c- f>hasData</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice-research-data</c-> <c- p>;</c->
+    <c- nn>odrl</c-><c- p>:</c-><c- f>hasPolicy</c-> <c- nn>ex</c-><c- p>:</c-><c- f>grant-88</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>provenance</c-> <c- nn>ex</c-><c- p>:</c-><c- f>dataProvenance-42</c-> <c- p>,</c-> <c- nn>ex</c-><c- p>:</c-><c- f>policyProvenance-42</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>sign</c-> <c- nn>ex</c-><c- p>:</c-><c- f>signedEnvelope-42</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>alice-glucose-readings</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>partOf</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice-research-data</c-> <c- p>.</c->
+<c- nn>ex</c-><c- p>:</c-><c- f>alice-record-extract</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>partOf</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice-research-data</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>dataProvenance-42</c-> <c- b>a</c-> <c- nn>te</c-><c- p>:</c-><c- f>DataProvenance</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>sender</c-> <c- nn>ex</c-><c- p>:</c-><c- f>vault-alice</c-> <c- p>;</c->
+    <c- nn>dpv</c-><c- p>:</c-><c- f>hasDataSubject</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice</c-> <c- p>;</c->
+    <c- nn>te-legal</c-><c- p>:</c-><c- f>rightsExercise</c-> <c- nn>ex</c-><c- p>:</c-><c- f>access-2026-03-11</c-> <c- p>;</c->      <c- c># R2</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>sign</c-> <c- nn>ex</c-><c- p>:</c-><c- f>signedDataProvenance-42</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>access-2026-03-11</c-> <c- b>a</c-> <c- nn>dpv</c-><c- p>:</c-><c- f>RightExerciseActivity</c-> <c- p>;</c->
+    <c- nn>dcterms</c-><c- p>:</c-><c- f>date</c-> <c- s>"2026-03-11"</c-><c- p>^^</c-><c- nn>xsd</c-><c- p>:</c-><c- f>date</c-> <c- p>;</c->
+    <c- nn>dpv</c-><c- p>:</c-><c- f>hasRight</c-> <c- nn>eu-gdpr</c-><c- p>:</c-><c- f>A15</c-> <c- p>,</c-> <c- nn>eu-ehds</c-><c- p>:</c-><c- f>A3</c-> <c- p>;</c->
+    <c- nn>dpv</c-><c- p>:</c-><c- f>hasData</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice-record-extract</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>policyProvenance-42</c-> <c- b>a</c-> <c- nn>te</c-><c- p>:</c-><c- f>PolicyProvenance</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>recipient</c-> <c- nn>ex</c-><c- p>:</c-><c- f>research-institution</c-> <c- p>;</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>rightsHolder</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice</c-> <c- p>;</c->
+    <c- nn>te-legal</c-><c- p>:</c-><c- f>request</c-> <c- nn>ex</c-><c- p>:</c-><c- f>request-88</c-> <c- p>;</c->                    <c- c># R4</c->
+    <c- nn>te</c-><c- p>:</c-><c- f>sign</c-> <c- nn>ex</c-><c- p>:</c-><c- f>signedPolicyProvenance-42</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>request-88</c-> <c- b>a</c-> <c- nn>sotw</c-><c- p>:</c-><c- f>EvaluationRequest</c-> <c- p>;</c->               <c- c># R4: as asked</c->
+    <c- nn>sotw</c-><c- p>:</c-><c- f>evaluatedParty</c-> <c- nn>ex</c-><c- p>:</c-><c- f>research-institution</c-> <c- p>;</c->
+    <c- nn>sotw</c-><c- p>:</c-><c- f>evaluatedAction</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>use</c-> <c- p>;</c->
+    <c- nn>sotw</c-><c- p>:</c-><c- f>evaluatedTarget</c-> <c- nn>ex</c-><c- p>:</c-><c- f>alice-research-data</c-> <c- p>;</c->
+    <c- nn>sotw</c-><c- p>:</c-><c- f>requestParameter</c-> <c- p>[</c-> <c- b>a</c-> <c- nn>sotw</c-><c- p>:</c-><c- f>RequestParameter</c-> <c- p>;</c->
+                            <c- nn>sotw</c-><c- p>:</c-><c- f>describesFeature</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>purpose</c-> <c- p>;</c->
+                            <c- nn>sotw</c-><c- p>:</c-><c- f>value</c-> <c- nn>dpv</c-><c- p>:</c-><c- f>ResearchAndDevelopment</c-> <c- p>]</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>grant-88</c-> <c- b>a</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>Agreement</c-> <c- p>;</c->                         <c- c># R5: as granted</c->
+    <c- nn>odrl</c-><c- p>:</c-><c- f>uid</c-> <c- nn>ex</c-><c- p>:</c-><c- f>grant-88</c-> <c- p>;</c->
+    <c- nn>odrl</c-><c- p>:</c-><c- f>permission</c-> <c- p>[</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>assigner</c-> <c- nn>ex</c-><c- p>:</c-><c- f>vault-alice</c-> <c- p>;</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>assignee</c-> <c- nn>ex</c-><c- p>:</c-><c- f>research-institution</c-> <c- p>;</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>action</c->   <c- nn>odrl</c-><c- p>:</c-><c- f>use</c-> <c- p>;</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>target</c->   <c- nn>ex</c-><c- p>:</c-><c- f>alice-research-data</c-> <c- p>;</c->
+        <c- nn>te-legal</c-><c- p>:</c-><c- f>stage</c-> <c- nn>te-legal</c-><c- p>:</c-><c- f>Evaluation</c-> <c- p>;</c->            <c- c># R5</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>constraint</c-> <c- p>[</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>leftOperand</c-> <c- nn>dpv-odrl</c-><c- p>:</c-><c- f>LegalBasis</c-> <c- p>;</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>operator</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>isAllOf</c-> <c- p>;</c->
+                          <c- nn>odrl</c-><c- p>:</c-><c- f>rightOperand</c-> <c- p>(</c-> <c- nn>eu-gdpr</c-><c- p>:</c-><c- f>A6-1-a</c-> <c- nn>eu-gdpr</c-><c- p>:</c-><c- f>A9-2-a</c-> <c- p>)</c-> <c- p>]</c-> <c- p>,</c->  <c- c># R1</c->
+                        <c- p>[</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>leftOperand</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>purpose</c-> <c- p>;</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>operator</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>eq</c-> <c- p>;</c->
+                          <c- nn>odrl</c-><c- p>:</c-><c- f>rightOperand</c-> <c- nn>ex</c-><c- p>:</c-><c- f>glycaemic-instability-algorithm</c-> <c- p>]</c-> <c- p>,</c->
+                        <c- p>[</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>leftOperand</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>dateTime</c-> <c- p>;</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>operator</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>lteq</c-> <c- p>;</c->
+                          <c- nn>odrl</c-><c- p>:</c-><c- f>rightOperand</c-> <c- s>"2027-03-11"</c-><c- p>^^</c-><c- nn>xsd</c-><c- p>:</c-><c- f>date</c-> <c- p>]</c-> <c- p>;</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>duty</c-> <c- p>[</c-> <c- b>a</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>Duty</c-> <c- p>;</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>action</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>inform</c-> <c- p>]</c-> <c- p>,</c->                  <c- c># R6</c->
+                  <c- p>[</c-> <c- b>a</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>Duty</c-> <c- p>;</c-> <c- nn>odrl</c-><c- p>:</c-><c- f>action</c-> <c- nn>te-legal</c-><c- p>:</c-><c- f>honourRetraction</c-> <c- p>]</c-> <c- p>]</c-> <c- p>;</c->  <c- c># R6</c->
+    <c- nn>odrl</c-><c- p>:</c-><c- f>prohibition</c-> <c- p>[</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>assignee</c-> <c- nn>ex</c-><c- p>:</c-><c- f>research-institution</c-> <c- p>;</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>action</c->   <c- nn>odrl</c-><c- p>:</c-><c- f>distribute</c-> <c- p>;</c->
+        <c- nn>odrl</c-><c- p>:</c-><c- f>target</c->   <c- nn>ex</c-><c- p>:</c-><c- f>alice-research-data</c-> <c- p>]</c-> <c- p>.</c->
+
+<c- nn>ex</c-><c- p>:</c-><c- f>glycaemic-instability-algorithm</c-> <c- b>a</c-> <c- nn>dpv</c-><c- p>:</c-><c- f>Purpose</c-> <c- p>;</c->
+    <c- nn>skos</c-><c- p>:</c-><c- f>broader</c-> <c- nn>dpv</c-><c- p>:</c-><c- f>ResearchAndDevelopment</c-> <c- p>;</c->
+    <c- nn>rdfs</c-><c- p>:</c-><c- f>comment</c-> <c- s>"Training, testing and evaluation of an algorithm flagging glycaemic instability, EHDS Art. 53.1(e)(ii)."</c-><c- o>@</c->en <c- p>.</c->
+</pre>
+   </div>
+   <p class="note" role="note"><span class="marker">Note:</span> Under the <a data-link-type="biblio" href="#biblio-ehds" title="Regulation (EU) 2025/327 of the European Parliament and of the Council of 11 February 2025 on the European Health Data Space and amending Directive 2011/24/EU and Regulation (EU) 2024/2847">[EHDS]</a>, secondary use can also go through a health data access body. That route gives a vault no role, so it is out of scope here.</p>
+   <h2 class="heading settled" data-level="7" id="legal"><span class="secno">7. </span><span class="content">Legal Considerations</span><a class="self-link" href="#legal"></a></h2>
    <p>The <a href="#model">Trust Envelope model</a> was developed to be regulation-agnostic,
 to be able to tackle legal requirements from different jurisdictions,
 different branches of law, e.g., data protection or intellectual property law, and 
@@ -2743,7 +3233,7 @@ and similarly adapted in other jurisdictions' regulations.</p>
 by incorporating provenance and usage policies as fundamental components of trustful data exchanges,
 Trust Envelopes can be used as auditing tools by external legal authorities to assess good and poor practices of recipients,
 and possibly held as proof in judgments for the later case.</p>
-   <h2 class="heading settled" data-level="7" id="orsd"><span class="secno">7. </span><span class="content">Ontology Requirement Specification Document</span><a class="self-link" href="#orsd"></a></h2>
+   <h2 class="heading settled" data-level="8" id="orsd"><span class="secno">8. </span><span class="content">Ontology Requirement Specification Document</span><a class="self-link" href="#orsd"></a></h2>
    <table class="center">
     <tbody>
      <tr>
@@ -2953,6 +3443,19 @@ and possibly held as proof in judgments for the later case.</p>
    <dd>Poveda-Villalón, M.; et al. <a href="https://doi.org/10.1016/j.engappai.2022.104755"><cite>LOT: An industrial oriented ontology engineering framework</cite></a>. 2022. URL: <a href="https://doi.org/10.1016/j.engappai.2022.104755">https://doi.org/10.1016/j.engappai.2022.104755</a>
    <dt id="biblio-rfc2119">[RFC2119]
    <dd>S. Bradner. <a href="https://datatracker.ietf.org/doc/html/rfc2119"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. March 1997. Best Current Practice. URL: <a href="https://datatracker.ietf.org/doc/html/rfc2119">https://datatracker.ietf.org/doc/html/rfc2119</a>
+  </dl>
+  <h3 class="no-num no-ref heading settled" id="informative"><span class="content">Informative References</span><a class="self-link" href="#informative"></a></h3>
+  <dl>
+   <dt id="biblio-data-act">[DATA-ACT]
+   <dd><a href="http://data.europa.eu/eli/reg/2023/2854/oj"><cite>Regulation (EU) 2023/2854 of the European Parliament and of the Council of 13 December 2023 on harmonised rules on fair access to and use of data and amending Regulation (EU) 2017/2394 and Directive (EU) 2020/1828 (Data Act)</cite></a>. URL: <a href="http://data.europa.eu/eli/reg/2023/2854/oj">http://data.europa.eu/eli/reg/2023/2854/oj</a>
+   <dt id="biblio-dpv">[DPV]
+   <dd><a href="https://w3id.org/dpv"><cite>Data Privacy Vocabulary (DPV)</cite></a>. URL: <a href="https://w3id.org/dpv">https://w3id.org/dpv</a>
+   <dt id="biblio-dpv-odrl-2026">[DPV-ODRL-2026]
+   <dd>Esteves, B.; Pandit, H. J.. <a href="https://www.w3.org/2026/ODRLWS/PP/07-Estevez-Pandit-dpv-odrl.pdf"><cite>Bridging DPV and ODRL for Legally-Oriented Usage Control in Data Spaces</cite></a>. 2026. URL: <a href="https://www.w3.org/2026/ODRLWS/PP/07-Estevez-Pandit-dpv-odrl.pdf">https://www.w3.org/2026/ODRLWS/PP/07-Estevez-Pandit-dpv-odrl.pdf</a>
+   <dt id="biblio-ehds">[EHDS]
+   <dd><a href="http://data.europa.eu/eli/reg/2025/327/oj"><cite>Regulation (EU) 2025/327 of the European Parliament and of the Council of 11 February 2025 on the European Health Data Space and amending Directive 2011/24/EU and Regulation (EU) 2024/2847</cite></a>. URL: <a href="http://data.europa.eu/eli/reg/2025/327/oj">http://data.europa.eu/eli/reg/2025/327/oj</a>
+   <dt id="biblio-te-legal-2026">[TE-LEGAL-2026]
+   <dd>Kisia, M.; Verborgh, R.; Esteves, B.. <cite>Trusted Data Exchanges Across Regulatory Boundaries: Extending Trust Envelopes for Health Data under the GDPR, Data Act and EHDS</cite>. 2026. 
   </dl>
 <script>/* Boilerplate: script-dom-helper */
 "use strict";
